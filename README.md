@@ -46,6 +46,8 @@ model = make_model(likelihood, dimension=1)
 | `cohorts` | Transformed summaries, weighted resampling, joint covariance |
 | `reduction` | Whitened sensitivity bases and omitted-coordinate covariance |
 | `reconstruction` | Conditional Gaussian draws in omitted directions |
+| `population` | Positive and bounded population-margin transforms |
+| `pool` | Array-based mixture design for emulator training |
 
 `likelihood` uses `{column, kind, q}` statistic specifications and `observed`
 cohort values. `cohorts` supports `{observable, type, q, transform}` specifications
@@ -73,3 +75,19 @@ ensemble sampler. Package installation alone does not select that paper environm
 Extracted from `jeliason/vpop2` at commit
 `fcae7daec982cd38efe710cd91856d69d892e3fa`. The original repository retains
 the development history; this repository starts with the cleaned project.
+
+## Population transforms and training pools
+
+`bayes_vpop.population.apply_margins(mu, omega, noise, logit=None)` returns log
+natural parameters, including for bounded parameters. `logit_median_coords`
+converts log-median inputs and their spreads to the bounded-margin coordinates.
+
+`bayes_vpop.pool.training_pool(mu_0, L_sigma_1, omega_0, L_R, *, n_design,
+n_score=0, logit=None, seed=0)` returns `(theta, component)`. `theta` is in natural
+units; rows after `n_design` are an independently drawn scoring block. Parameter
+names and file I/O belong to the caller. Set JAX precision explicitly when exact
+agreement with a historical training design is required.
+
+These numerical expressions were extracted from `popellab/vpop` revision
+`0bf443977573bd14a5299bcadae20ff189501a37` and checked against its PDAC design.
+The package imports no legacy campaign, corpus, or prior framework.
