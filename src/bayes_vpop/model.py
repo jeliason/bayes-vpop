@@ -1,4 +1,4 @@
-"""NumPyro population prior with a caller-supplied synthetic log likelihood."""
+"""NumPyro population prior with a caller-supplied population log-likelihood."""
 
 import numpyro
 import numpyro.distributions as dist
