@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "seed": 20260917,
+  "calibration_replicates": 32,
+  "bank_size": 8192,
+  "warmup": 500,
+  "samples": 1000,
+  "chains": 4,
+  "ipd_patients": 32,
+  "visits": 3,
+  "measurement_sd": 0.2,
+  "eligibility_width": 0.6,
+  "cohort_n": 40,
+  "stress_dimensions": [1, 2, 4, 8],
+  "stress_visits": [1, 4, 12],
+  "stress_measurement_sd": [0.05, 0.2, 0.5],
+  "stress_eligibility_width": [0.15, 0.6],
+  "stress_bank_sizes": [2048, 8192, 32768],
+  "stress_scrambles": 2,
+  "gates": {
+    "max_rhat": 1.01,
+    "min_ess": 400,
+    "max_mean_shift_sd": 0.15,
+    "max_relative_sd_change": 0.15,
+    "coverage_family_alpha": 0.01,
+    "benign_log_ratio_error": 0.05,
+    "stress_adequacy_log_ratio_error": 0.1
+  }
+}
