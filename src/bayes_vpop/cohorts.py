@@ -8,9 +8,51 @@ import jax.numpy as jnp
 import numpy as np
 import numpyro.distributions as dist
 from jax.scipy.linalg import block_diag
+from .integration import normalized_log_weights
 
 COV_JITTER = 1e-6
 ORDER_STATS = {"median", "quantile", "iqr"}
+
+
+def weighted_mean_moments(y, n, weights=None, observation_covariance=None):
+    """Mean and covariance of an iid cohort mean from a weighted candidate bank.
+
+    `y` has shape (V, K), weights have shape (V,), and `n` is the positive
+    integer REAL cohort size. Observation covariance (K, K) describes independent,
+    zero-mean patient measurement noise on this same scale. Returned covariance
+    is (weighted population covariance + observation covariance) / n.
+
+    These are exact moments of the finite candidate distribution: no bootstrap,
+    sample-covariance correction, or division by an effective candidate count.
+    A Gaussian likelihood using these moments is still an approximation. This
+    does not apply to arbitrary summaries or transforms of the cohort mean.
+    Caller-supplied observation covariance must be symmetric positive semidefinite.
+    Invalid weights or positive-weight nonfinite outputs return NaN moments.
+    """
+    if not isinstance(n, (int, np.integer)) or n < 1:
+        raise ValueError("n must be a positive integer cohort size")
+    y = jnp.asarray(y)
+    if y.ndim != 2 or 0 in y.shape:
+        raise ValueError("y must have nonempty shape (V, K)")
+    weights = jnp.ones(y.shape[0]) if weights is None else jnp.asarray(weights)
+    if weights.shape != (y.shape[0],):
+        raise ValueError("weights must have shape (V,)")
+    log_weights = normalized_log_weights(weights)
+    w = jnp.exp(log_weights)
+    active = jnp.isfinite(log_weights)
+    finite = jnp.all(jnp.isfinite(y), axis=1)
+    valid = jnp.any(active) & jnp.all(~active | finite)
+    safe_y = jnp.where((active & finite)[:, None], y, 0.)
+    mean = jnp.sum(w[:, None] * safe_y, axis=0)
+    centered = safe_y - mean
+    covariance = (centered.T * w) @ centered
+    if observation_covariance is not None:
+        observation_covariance = jnp.asarray(observation_covariance)
+        if observation_covariance.shape != (y.shape[1], y.shape[1]):
+            raise ValueError("observation_covariance must have shape (K, K)")
+        covariance = covariance + observation_covariance
+    return jnp.where(valid, mean, jnp.nan), jnp.where(valid, covariance / n, jnp.nan)
+
 
 def weighted_resample_indices(weights, uniforms):
     """Map fixed uniforms to draws from normalized patient weights."""
@@ -180,4 +222,3 @@ def cohort_log_likelihood(data, simulated_stats):
 				covariance_matrix=cov
 		).log_prob(T_obs)
 	return loglik
-
