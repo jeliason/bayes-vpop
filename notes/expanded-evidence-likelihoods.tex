@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,enumitem,ragged2e}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlist{nosep,leftmargin=*}
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\pkg}{\texttt{bayes-vpop}}
+\title{Accommodating richer evidence in Bayes-VPop\\\large Data structures, likelihoods, and implementation priorities}
+\author{Design note}
+\date{September 15, 2026}
+\begin{document}
+\maketitle
+
+\section{Purpose and scope}
+The next extension of \pkg{} should support individual patient records, repeated measurements, nested tissue samples, compositions, censored assays, and clinical events alongside finite-cohort summaries. Its responsibility is generic statistical inference over virtual-patient populations. Dataset acquisition, biological annotation, simulator mechanisms, and mappings from model states to measured quantities belong to the application or scientific model.
+
+The inferential target at this stage is the population-level parameters governing the distribution of patient characteristics, together with any required observation-model nuisance parameters. Individual patient data inform that population distribution through likelihoods that integrate out latent patient parameters. Patient-specific parameter inference and personalized prediction are deferred to a later extension. Study-level random effects are also deferred: they are important sources of variation, but the current priority is incorporating richer evidence. Any later study effects will need explicit scientific meanings and checks that they do not absorb biological information.
+
+This is a design proposal; most capabilities described below remain planned. The package baseline is commit \texttt{f83dfd9}. Its likelihood paths evaluate means, standard deviations, quantiles, and related finite-cohort statistics using Gaussian synthetic likelihoods. They represent covariance among summary statistics; the baseline does not provide patient-record likelihoods.
+
+The initial path now provides masked patient records, conditional Gaussian measurements, and multinomial count records in \texttt{observations}, with normalized population integration in \texttt{integration}. Application-supplied eligibility masks or nonnegative weights can be shared or patient-specific. The resulting scalar likelihood connects to the existing population model. Direct aggregate-mean moments and smooth eligibility support NUTS; corrected AIES remains available for comparison. Broader observation families and application-level validation remain planned. The baseline summary covariance describes finite-cohort sampling variability; it is not a separate measurement-error model.
+
+The motivation is the PDAC evidence audit conducted August 31--September 1, 2026. Dataset descriptions below summarize that audit, rather than a fresh source verification. The proposed abstractions should apply to other diseases and simulators.
+
+\section{Data types and their statistical requirements}
+Data types are composable. A single observation can be continuous, censored, repeated within a patient, and nested within a biopsy. These properties should not require a separate target class for every combination.
+
+\begin{description}[style=nextline]
+\item[Individual patient records.]
+Preserve patient identifiers, joint endpoint measurements, covariates, and masks for partially observed records. The likelihood integrates each patient's observed record over the population distribution. Missing endpoints are marginalized or omitted under an explicitly stated missingness assumption; they are not replaced by zeros.
+\item[Repeated and paired observations.]
+Preserve observation times, baseline references, treatment arms, and treatment histories. All visits for a patient share the same latent patient parameters. Residual correlation, visit windows, and paired contrasts are additional choices, not automatic consequences of having repeated measurements.
+\item[Nested tissue or imaging samples.]
+Represent patient--biopsy--ROI and patient--scan--lesion relationships, together with sampled area or other exposure denominators. Cell and ROI replication measures within-patient variability; it does not increase the number of independent patients. Start with justified donor-level aggregation or explicit hierarchical observation models.
+\item[Counts, fractions, and compositions.]
+Retain cell counts and denominators where available. Use binomial or beta-binomial observations for one count out of a total, multinomial or Dirichlet-multinomial observations for exhaustive cell categories, and logistic-normal models for suitable continuous compositions. Independent fractions need not form a composition: marker-positive populations may overlap. Category definitions and sampling denominators must therefore be explicit.
+\item[Continuous assays and densities.]
+Record units, assay scale, measurement uncertainty, batch, and detection limits where available. Candidate families include Gaussian, lognormal, and Student-$t$. Select distributions according to support and measurement process, rather than imposing a universal robust default. Count-based densities can instead use count likelihoods with sampled area as an exposure.
+\item[Censored and truncated measurements.]
+Represent exact, left-censored, right-censored, and interval-censored values explicitly. Truncation or enrollment selection requires conditioning the likelihood, rather than merely marking a value as censored.
+\item[Clinical events and discrete outcomes.]
+Represent event times, censoring indicators, event type, delayed entry, and assessment intervals. Add survival and competing-risk likelihoods. Response categories and responder counts require categorical or binomial likelihoods; ordinal models are appropriate only when their ordering assumptions fit the endpoint.
+\item[Richer aggregate evidence.]
+Extend summary operators to histograms, joint moments, correlations, and response counts. Kaplan--Meier curves and numbers at risk require dedicated aggregate methods: successive curve points are dependent and should not be treated as independent survival observations. Summary data and IPD from the same participants must not be counted twice.
+\end{description}
+
+\section{Preserve the patient in population integration}
+Let $\phi$ describe the population, $\theta_i$ the latent parameters of real patient $i$, $x_i$ the patient's covariates, and $y_i$ the complete observed record. The basic contribution is
+\begin{equation}
+ p(y_i\mid\phi,x_i)=\int p(y_i\mid\theta,x_i)\,p(\theta\mid\phi,x_i)\,d\theta.
+\end{equation}
+For simulated patients $\theta_j(\phi)$ and normalized integration weights $w_{ij}$, this can be approximated by
+\begin{equation}
+ \ell_i(\phi)\approx\operatorname{logsumexp}_j
+ \left[\log w_{ij}+\log p(y_i\mid\theta_j(\phi),x_i)\right].
+\end{equation}
+The weights represent the numerical integration or a justified conditional population; they are not necessarily independently fitted virtual-patient weights. Covariate conditioning and eligibility restrictions must define a normalized population distribution.
+
+If residuals are conditionally independent given a patient, the inner likelihood factors over observed endpoints and times:
+\begin{equation}
+ p(y_i\mid\theta_j,x_i)=\prod_{(k,t)\in\mathcal O_i}
+ p(y_{ikt}\mid g_k(\theta_j,x_i,t)).
+\end{equation}
+Here $g_k$ is an application-supplied prediction or observation mapping. Correlated residuals or random effects replace this product with the appropriate joint likelihood. In either case, the integration over $j$ occurs \emph{after} assembling the patient record. Integrating each visit separately would discard trajectory linkage.
+
+Keep between-patient biological variation, within-patient/sample variation, and measurement error distinct. A flexible error model can otherwise absorb the variation intended to identify the population. Error parameters need defensible information or priors, with identifiability checked during model development.
+
+Finite simulated populations introduce integration error, especially for long records with concentrated likelihoods. Use stable log-sum-exp evaluation, fixed integration draws where appropriate, and convergence checks as the simulated population grows. Reusing draws improves numerical stability but does not remove integration bias. Importance sampling or other integration methods may be needed later.
+
+\subsection{Proposal flow and patient-level eligibility}
+At each MCMC proposal, construct virtual patients from the proposed population parameters using a fixed bank of base random draws, then simulate their measurements. The virtual-patient parameters change with the proposal; the underlying random draws remain fixed. Reuse predictions across real patients where covariates and simulation settings permit. Apply eligibility, assemble each real patient's conditional record likelihood, and integrate over the eligible virtual patients. Add these log-likelihoods to any independent aggregate-data synthetic likelihood and the log prior. IPD therefore adds a patient-record likelihood alongside the summary-data path; it does not require converting patient records into synthetic summaries.
+
+For equally weighted draws from the population conditional on $x_i$, let $e_{ij}$ indicate whether virtual patient $j$ meets the selection conditions applicable to real patient $i$. When the eligible mass is positive,
+\begin{equation}
+ w_{ij}(\phi)=\frac{e_{ij}(\phi)}{\sum_r e_{ir}(\phi)},
+ \qquad
+ L_i(\phi)\approx\sum_j w_{ij}(\phi)
+ p(y_i\mid\theta_j(\phi),x_i).
+\end{equation}
+With unequal integration weights, multiply them by eligibility before normalizing. Patients with the same selection rules and conditional population can share a mask; patient-specific covariates or selection conditions may require different populations or masks. A measured biomarker contributes through the observation likelihood unless it also governed selection. If enrollment depends on a noisy measurement, model that selection jointly with the observation process rather than thresholding the noiseless simulator output. The normalization conditions on eligibility; screening counts, if available, would provide additional evidence about the eligible fraction.
+
+\subsection{Direct mean moments and integration accuracy}
+For independent real patients, aggregate means need no cohort resampling when their moments can be calculated directly. Given normalized eligibility weights $w_j$ and predicted measurement vectors $g_j$, compute
+\begin{equation}
+ m=\sum_j w_j g_j,\qquad
+ C=\sum_j w_j(g_j-m)(g_j-m)^\top,\qquad
+ \operatorname{Cov}(\bar y)=\frac{C+R}{n},
+\end{equation}
+where $R$ is a common covariance for independent, zero-mean patient measurement noise and $n$ is the real cohort size. These moments are exact for the weighted candidate bank; the bank still approximates the population, and a Gaussian likelihood for the cohort mean remains an approximation. Preserve bootstrap methods for other statistics and transformations that require them.
+
+The mixed-evidence benchmark now defaults to direct mean moments and fixed scrambled Sobol Gaussian deviates. Use power-of-two bank sizes and independent scrambles to assess integration accuracy. Compare likelihood differences at identical population coordinates across banks, separately from MCMC, and inspect how many candidates support each patient's record. Directional finite-difference checks verify gradients through smooth eligibility and its normalization.
+
+The Rockfish sampler comparison provides an initial population-level check of this path. With 8,192 candidates, float64 arithmetic, 300 warmup iterations, and 500 retained iterations, NUTS ran on the combined IPD and aggregate benchmark with maximum split-$\hat R$ of 1.004--1.006, no divergences, and no tree-depth hits. Repeating NUTS with an independent Sobol scramble changed posterior means by at most 0.076 posterior standard deviations and posterior standard deviations by at most 10\%. Corrected AIES with differential-evolution moves produced broadly similar centers (maximum NUTS--AIES shift 0.063--0.149 posterior standard deviations), but its fixed-walker diagnostics remained high (maximum split-$\hat R$ 1.66--2.13). These results support using the differentiable direct-moment likelihood with NUTS where its observation model applies; they do not establish posterior-wide integration accuracy or make the short AIES runs converged.
+
+\subsection{Expected effect on MCMC}
+The completed four-chain bank-sensitivity study supports 8,192 scrambled Sobol candidates as the benchmark default. Increasing to 32,768 changes posterior means by at most 0.035 posterior SD and SDs by about 2.4\%. Across all six fits, maximum split-$\hat R$ is below 1.002, with no divergences or tree-depth hits. This default is specific to the tested observation design; more informative records or restrictive eligibility require renewed integration checks.
+
+Retain corrected AIES with differential-evolution moves as a comparison sampler. Inverse-CDF weighted cohort resampling is discontinuous. Direct moments remove this discontinuity for means; with smooth eligibility and differentiable predictions, NUTS is the preferred path for the validated benchmark. Hard eligibility thresholds can still introduce jumps and need separate treatment. A sampler change does not remove candidate-bank error.
+
+Use the paper's corrected NumPyro environment and verify the complementary-ensemble update before sampling. The workspace's PyPI NumPyro 0.21.0 fails the paper regression check; posterior samples from that implementation must not be used. Both example scripts now enforce the check.
+
+The MCMC state contains population parameters and any inferred observation-model nuisance parameters. Integrating out latent patient parameters means that adding real patients does not add patient-specific coordinates to the chain. The main effects are:
+\begin{itemize}
+\item \textbf{Higher cost per proposal:} compare each real patient's record with many virtual patients, reusing simulations where possible.
+\item \textbf{Potentially stronger constraints:} joint measurements can identify population associations that marginal summaries miss, although richer data do not guarantee identifiability.
+\item \textbf{More demanding integration:} detailed records may be explained by only a few eligible candidates, making the approximate likelihood irregular and slowing mixing.
+\end{itemize}
+Check posterior stability as the virtual-patient bank grows and across independent fixed banks, alongside sampler mixing. Very few or no eligible candidates can indicate inadequate numerical coverage rather than an impossible population. A gradient-free sampler does not correct integration error. The existing summary-based omitted-direction correction also needs separate validation before use with this likelihood.
+
+\section{Compositions, hierarchy, and observation processes}
+For cell counts $\mathbf c_{ir}$ in ROI $r$ of patient $i$, an initial model is
+\begin{equation}
+ \mathbf c_{ir}\mid n_{ir},\boldsymbol\pi_{ir}
+ \sim\operatorname{Multinomial}(n_{ir},\boldsymbol\pi_{ir}),
+ \qquad n_{ir}=\sum_k c_{irk}.
+\end{equation}
+A Dirichlet-multinomial can add overdispersion. Shared patient-level effects or patient parameters couple ROIs; overdispersion alone does not establish the required hierarchy. For positive continuous compositions, a logistic-normal model works in $K-1$ log-ratio coordinates. Zeros require a stated count, detection, or structural-zero model rather than an arbitrary pseudocount by default.
+
+Donor-level aggregation is a useful first implementation if it retains relevant sampling uncertainty and specifies how regions are weighted. Pooling all cells across patients would weight donors by sampling effort. Spatial proximity and cell neighborhoods require separate observation mappings; having a vascular compartment does not itself make spatial distances valid calibration targets.
+
+Similarly, RNA abundance, Olink assay values, flow-cytometry fractions, and tissue concentrations are different measurement scales. \pkg{} can evaluate generic measurement models, but the application must supply scientifically justified conversions or nuisance-parameter mappings. An omics signal is not automatically a concentration or kinetic rate.
+
+\section{Censoring and event-time observations}
+For a continuous observation distribution with density $f$ and CDF $F$, contributions are
+\begin{equation}
+ p(\text{record})=
+ \begin{cases}
+ f(y), & \text{exact},\\
+ F(U), & \text{left-censored at }U,\\
+ 1-F(L), & \text{right-censored at }L,\\
+ F(U)-F(L), & \text{interval-censored in }(L,U].
+ \end{cases}
+\end{equation}
+Implement these on the log scale with stable tail and interval calculations. For truncated support $(a,b]$, the corresponding probability or density is normalized by $F(b)-F(a)$, with the observed interval restricted to that support. More general enrollment rules may require conditioning the latent population as well.
+
+For an event time $t_i$, event indicator $\delta_i$, and delayed-entry time $a_i$, a conditional patient contribution is
+\begin{equation}
+ p(t_i,\delta_i\mid\theta_i,T_i>a_i)
+ =\frac{h(t_i\mid\theta_i)^{\delta_i}S(t_i\mid\theta_i)}
+ {S(a_i\mid\theta_i)}.
+\end{equation}
+When integrating over a population, delayed-entry selection also changes the distribution of patients among those entering; the population-level conditioning must be handled consistently. Interval-censored events contribute survival differences. Competing risks require cause-specific event contributions and survival against all modeled causes.
+
+Start with right censoring and simple parametric or piecewise-exponential hazards. Delayed entry, interval censoring, and competing risks follow with explicit endpoint definitions. Hazard evaluation can be generic, while the relation between simulated tumor/immune states and hazard belongs to the application. Standard contributions assume an appropriate noninformative censoring mechanism conditional on the model; informative dropout requires additional modeling.
+
+\section{Proposed package architecture}
+\begin{enumerate}
+\item \textbf{Observation distributions:} continuous, counts, compositions, categories, and event times, each with stable log-probability evaluation.
+\item \textbf{Observation structure:} masks, patient and sample grouping, time indices, censoring bounds, exposure denominators, residual dependence, and optional within-patient random effects.
+\item \textbf{Population integration:} assemble a full conditional patient likelihood, integrate over the population, and combine independent evidence blocks.
+\item \textbf{Aggregate likelihoods:} retain the finite-cohort synthetic-likelihood path and extend its summary operators. Account explicitly for overlap with other evidence blocks.
+\end{enumerate}
+
+The public boundary should remain arrays and callables. Application code translates source tables into numerical arrays, index maps, and declared observation specifications. Useful logical fields include patient/sample/group indices; measurement-type and time indices; value or category/count vectors; observation masks; censoring bounds and type; area or count denominators; and covariates or scenario indices. A measurement-type index (also called an endpoint ID) identifies which quantity was measured, such as tumor volume or a biomarker concentration, and connects it to the corresponding prediction and observation distribution. Not every observation family needs every field.
+
+Likelihood nuisance parameters, such as assay noise or hierarchical dispersion, need a clear inference interface. The existing population-coordinate callable is a starting point, but the proposal must allow jointly sampled nuisance parameters and their priors without hiding them in data-loading code. Dataset paths, cell annotation dictionaries, and treatment-specific simulator code remain outside \pkg{}.
+
+\subsection{Dimension reduction requires an explicit decision}
+The current reduction interface consumes cohort means and covariance blocks. Patient-level, compositional, and survival likelihoods do not automatically inherit its Gaussian approximation for omitted directions. Initially expose new likelihoods without claiming support for that correction; use full-dimensional inference where feasible or explicitly fixed, scientifically justified subspaces.
+
+A later reduction design could use expected score information, likelihood curvature, or another likelihood-aware sensitivity criterion. Its treatment of omitted coordinates needs separate derivation and validation. More observations or richer endpoints do not by themselves establish new identifiable parameter directions.
+
+\section{Dataset-driven implementation sequence}
+The following ordering reflects the earlier audit's assessment of immediate applicability; it should be revisited against current simulator capabilities before ingestion.
+
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.23\textwidth}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+Evidence & Initial statistical requirements & Application prerequisites \\
+\midrule
+Vascular-niche IMC & Donor grouping, ROI sampling, counts/compositions; nine donors in the audit & Cell-state mapping, sampling areas, justified aggregation \\
+Untreated Hwang samples & Donor-linked compositions and modality-specific measurement processes & Untreated-subset selection; donor linkage and annotation mapping \\
+REVOLUTION baseline & Joint patient records, missing endpoints, assay models & Endpoint scales and mappings; tumor-burden initial conditions \\
+Paricalcitol paired biopsies & Shared-patient repeated likelihoods and arm/time structure & Treatment mechanisms before fitting treatment effects \\
+GENIE and REVOLUTION outcomes & Longitudinal observations, event times and censoring & Cohort selection, treatment histories, biomarker and hazard mappings \\
+PanTrack & Repeated lesion measurements and scan/lesion hierarchy & Imaging extraction; treatment context and model scope \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Milestones}
+\begin{enumerate}
+\item \textbf{Joint patient records and tissue composition.} Define grouping/mask contracts, population integration, continuous and count/compositional observations, and donor-level sampling uncertainty. This enables initial vascular IMC and untreated Hwang analyses.
+\item \textbf{Assays and repeated measurements.} Add generic continuous censoring, irregular observation times, paired records, and selected hierarchical/residual models. Support REVOLUTION baseline assays and prepare for paired pharmacodynamic data when the simulator supports their interventions.
+\item \textbf{Clinical outcomes.} Add categorical/binomial responses and right-censored survival, followed by delayed entry, interval censoring, and competing risks. Develop application-specific prediction mappings alongside these methods.
+\item \textbf{Broader evidence and inference.} Extend aggregate summaries, develop likelihood-aware reduction, and assess specialized spatial/lesion observations and informative missingness only where evidence warrants them.
+\end{enumerate}
+
+\subsection{Validation criteria for implementation}
+The current validation suite separates candidate-bank sensitivity, recovery, and record-level integration stress. The Kirschner--Panetta sensitivity study uses identical saved observations and candidate banks of 2,048, 8,192, and 32,768 patients. Each size has two independent Sobol scrambles and four NUTS chains per fit (500 warmup and 1,500 retained iterations). A selected Gaussian population supplies an analytic joint-record likelihood for four nonzero-truth recovery examples and fixed-point stress checks. The latter vary linked record length (1, 4, or 12), measurement SD (0.05 or 0.20), and smooth eligibility concentration. These one-dimensional reference problems isolate integration error; they do not certify integration in the eight-dimensional mechanistic model. Four fixed-truth examples are too few to establish interval coverage.
+
+The initial multinomial path represents one exhaustive category-count vector per real patient, with the denominator given by its sum. It returns the same patient-by-candidate log-likelihood array as Gaussian records. Whole missing records may be masked; partially missing or overlapping categories need an explicit observation model. Category probabilities must be normalized, and all counts from a patient are combined before population integration. A two-category logistic-normal synthetic example checks population recovery and independent-bank agreement; numerical integration under a uniform probability distribution is also checked against the analytic beta-binomial law. Tissue-region hierarchy and extra-multinomial variability remain application-specific extensions.
+
+The completed Gaussian recovery checks give integrated-versus-analytic posterior mean differences below 0.025 posterior SD and SD differences below 3.6\%; both known coordinates fall inside their 90\% intervals in all four examples. The fixed-point IPD stress sweep has worst log-likelihood-ratio errors of 0.564, 0.0073, and 0.0020 at 2,048, 8,192, and 32,768 candidates, respectively. Multinomial recovery has maximum split-$\hat R$ below 1.002, no divergences or tree-depth hits, and independent-bank mean differences below 0.010 posterior SD. Both known coordinates lie inside the 90\% intervals. These are initial validation results; the larger mechanistic-model bank-sensitivity fits are tracked separately.
+
+The mixed-evidence benchmark reuses the paper's Kirschner--Panetta ODE, trained emulator, population parameterization, and synthetic eligibility rule. Generate independent ODE-based studies with joint patient records and aggregate means; fit IPD-only, aggregate-only, and combined evidence using AIES with differential-evolution moves. Give studies explicit selection rules and retain all 16 population coordinates. Gaussian measurement noise is included in the IPD likelihood and contributes its covariance divided by cohort size to the aggregate mean covariance on the same observation scale. Compare independent ensembles and candidate-bank sizes/seeds before interpreting posterior differences. This experiment complements the analytic Gaussian checks; it does not establish accuracy merely by producing finite chains.
+
+Use analytically tractable examples to check population integration and censoring calculations; synthetic recovery experiments to separate biological variance from observation error; and paired-versus-unpaired examples to verify that linkage changes the information available. Check that duplicating lower-level records does not create fictitious independent patients. Validate composition support and denominators, survival event definitions, and handling of partial records. Assess integration convergence and gradient behavior under the intended sampler. Synthetic-likelihood and patient-record paths should both remain available, with no silent double-counting of overlapping cohorts.
+
+\section{Where to start}
+Validation is now organized as a reusable two-tier suite: \texttt{make test} runs fast synthetic regressions, while \texttt{make validate} submits a versioned Rockfish CPU campaign. The latter uses 32 prior-predictive datasets with analytic and integrated likelihood fits, plus stress checks in 1, 2, 4, and 8 latent dimensions. Configuration, seeds, source hashes, observations, and chain outputs are retained. Predeclared gates check MCMC diagnostics, analytic agreement, interval calibration, and accuracy in benign integration cases; difficult stress cases report the limits of the fixed bank. Thirty-two datasets supply a coarse calibration screen rather than precise coverage assurance. New inference components should add reference tests and relevant recovery or stress cases to this suite.
+
+The current scope is inference machinery and synthetic validation. Dataset-specific ingestion and calibration are deferred. The initial candidate-bank sensitivity study is complete. Next assess repeated-simulation calibration and coverage, extend integration stress checks to multiple latent dimensions, and check sensitivity to observation-model misspecification before introducing additional hierarchy or aggregate-moment formulas.
+
+Define observation structure and distributions together in one small, working path through population integration before expanding the API:
+\begin{enumerate}
+\item \textbf{Minimal patient records.} Represent patient ID, measurement type, observed value, and an explicit missingness mask. Add time, nested sample grouping, and censoring when needed.
+\item \textbf{One observation model.} Start with conditionally independent Gaussian measurements and fixed measurement-error standard deviations for the initial validation example. Real applications require justified fixed values or explicitly inferred error parameters. Application code supplies predicted measurements for each virtual patient.
+\item \textbf{Population likelihood and inference.} Combine observed measurements within each real patient, then integrate over virtual patients with normalized weights. Sum log-likelihoods across independent real patients and connect this population likelihood to the existing sampler.
+\item \textbf{A tractable validation example.} Use a simple population model with an analytic marginal likelihood to check numerical integration. Include a paired-versus-unpaired comparison to verify that patient linkage is preserved.
+\end{enumerate}
+
+The interface follows a short sequence: observations and predictions produce conditional patient log-likelihoods, which population integration converts to a population log-likelihood. Distributions evaluate probabilities; observation structure defines grouping; integration averages over the population.
+
+The initial implementation supports joint continuous records and multinomial count records through the same population-integration interface. Synthetic checks now combine both observation families within each patient and agree with independent quadrature under smooth eligibility. They also confirm that a missing modality contributes no information and that separately integrating linked modalities changes the likelihood. Dataset ingestion, nested tissue hierarchy, survival, and additional aggregate-moment formulas remain later extensions.
+
+\end{document}

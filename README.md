@@ -43,7 +43,9 @@ model = make_model(likelihood, dimension=1)
 | --- | --- |
 | `model` | Standardized population prior and NumPyro likelihood factor |
 | `likelihood` | Untransformed finite-cohort summaries and synthetic likelihood |
-| `cohorts` | Transformed summaries, weighted resampling, joint covariance |
+| `cohorts` | Transformed summaries, weighted resampling, direct mean moments, joint covariance |
+| `observations` | Masked patient records and conditional Gaussian observation likelihoods |
+| `integration` | Fixed Gaussian/Sobol banks, eligibility-normalized patient likelihoods |
 | `reduction` | Whitened sensitivity bases and omitted-coordinate covariance |
 | `reconstruction` | Conditional Gaussian draws in omitted directions |
 
@@ -52,6 +54,242 @@ cohort values. `cohorts` supports `{observable, type, q, transform}` specificati
 and `observed_stats_transformed`; transforms are identity, log, logit, and asinh.
 The two existing numerical paths are retained to preserve the paper's calculations.
 Population SD uses denominator N; bootstrap cohort SD uses n−1.
+
+## Individual patient observations
+
+The initial IPD building block evaluates joint continuous patient records.
+Rows identify real patients; columns identify measurement types (for example,
+tumor volume and a biomarker). Source IDs, units, and column mappings stay in
+application code. Mark missing entries explicitly with a Boolean mask.
+
+```python
+from bayes_vpop.observations import patient_records, gaussian_patient_log_likelihood
+
+records = patient_records(
+    [[10., 2.], [12., float("nan")]],
+    observed=[[True, True], [True, False]],
+)
+predictions = jnp.array([[9., 1.5], [11., 2.5], [13., 3.]])  # virtual patients
+loglik = gaussian_patient_log_likelihood(records, predictions, scale=[1., .5])
+# loglik.shape == (2, 3): real patients x virtual patients
+```
+
+`scale` is an explicit observation-error standard deviation, separate from the
+bootstrap covariance of cohort summaries. The values above are illustrative;
+applications need justified scales or an inference model with priors for them.
+Scales can be scalar, per measurement type, or per record entry. Predictions can
+also have shape `(real patients, virtual patients, measurement types)` for
+patient-specific covariates or simulation settings.
+
+The function sums measurement log densities within each patient, assuming
+conditionally independent Gaussian errors and ignorable missingness. Entirely
+missing records contribute zero. Invalid scales or nonfinite predictions at
+observed entries give `-inf` for the affected patient/candidate pair.
+Population integration averages each patient's **likelihood** over eligible
+virtual patients using normalized weights and log-sum-exp, then sums patient
+log-likelihoods:
+
+```python
+from bayes_vpop.integration import population_log_likelihood
+
+eligible = jnp.array([True, True, False])  # application-supplied selection rule
+total = population_log_likelihood(loglik, weights=eligible)  # scalar, no prior
+```
+
+Omit weights for an equal-weight average over all candidates. Weights may be
+shared `(V,)` or patient-specific `(P, V)` and need not be normalized. For unequal
+integration weights, multiply them by eligibility first. The helper
+`marginal_patient_log_likelihood` returns the individual patient contributions.
+`normalized_log_weights(weights)` exposes the normalization independently;
+exponentiate its result to reuse the weights for population predictions or
+eligibility diagnostics. Invalid rows are entirely `-inf` (zero mass after
+exponentiation), so check for positive mass before using them as a distribution.
+Invalid weights or zero eligible mass return `-inf`; zero mass can indicate an
+inadequate candidate bank rather than an impossible population. Check stability
+across bank sizes and independently fixed draws.
+
+The application generates candidates from fixed base draws at each proposal,
+simulates predictions, evaluates records, and integrates them in the callable
+passed to `make_model`. Add independent aggregate-data log-likelihoods there
+when applicable, without double-counting participants. The summary-based
+dimension-reduction correction has not been derived for IPD.
+
+For mutually exclusive, exhaustive tissue categories, use a single count vector
+per independent patient:
+
+```python
+from bayes_vpop.observations import multinomial_records, multinomial_patient_log_likelihood
+
+records = multinomial_records([[12, 8, 30], [5, 10, 15]])
+probabilities = jnp.array([[.2, .3, .5], [.4, .2, .4]])  # virtual patients x categories
+conditional = multinomial_patient_log_likelihood(records, probabilities)
+total = population_log_likelihood(conditional, weights=None)
+```
+
+Each row's sum supplies its denominator. Cells share their real patient's latent
+parameters: evaluate the joint count vector before integrating over candidates.
+Probabilities may also have shape `(P, V, K)`. An optional Boolean `(P,)` mask
+omits whole records; partially missing categories need an explicit observation
+model. Invalid probabilities return `-inf`; zero probabilities with zero counts
+are supported. Add conditional log-likelihoods from linked modalities before
+integration only when their conditional independence is justified. Repeated
+regions, overlapping categories, or extra-multinomial variation require further
+modeling.
+
+Run `python examples/patient_records.py` for a small AIES/differential-evolution
+example with eligibility. It is a wiring demonstration, not a convergence study.
+Both MCMC examples check the complementary-ensemble update before sampling.
+The workspace's PyPI NumPyro 0.21.0 fails that check; use the paper's corrected
+environment (commit `2fc2fa2924d319eeb5b9f2ffff35686441547a12`) with `PYTHONPATH=src`
+to load this worktree's package. The numerical likelihood helpers do not depend
+on that sampler fix.
+
+### Mixed-evidence benchmark
+
+`examples/mixed_evidence.py` reuses the companion paper's Kirschner–Panetta ODE,
+trained emulator, population parameterization, and synthetic eligibility rule:
+
+```sh
+PYTHONPATH=src /path/to/bayes-vpop-paper/.venv/bin/python examples/mixed_evidence.py \
+  --paper-root /path/to/bayes-vpop-paper \
+  --output output/mixed-evidence \
+  --patients 8192 --warmup 1000 --samples 2000
+```
+
+The paper checkout and emulator are read-only external inputs. The script generates
+two disjoint studies from exact ODE simulations: untreated patient records and
+adoptive-treatment aggregate means, both at day 15. Measurements are effector
+and tumor cell counts on the `log10(1+state)` scale, with illustrative independent
+Gaussian error SD 0.10. The IPD study uses the paper's synthetic probabilistic
+enrollment rule; the aggregate study uses its complement to exercise different
+selection conditions. This is a new synthetic experiment, not a paper reproduction.
+
+The default uses direct weighted moments for aggregate means and 8,192-candidate
+scrambled Sobol patient banks. In the completed four-chain NUTS benchmark,
+increasing to 32,768 candidates changed posterior means by at most 0.035 posterior
+SD and SDs by about 2.4%; all fits had maximum R-hat below 1.002 and no divergences
+or tree-depth hits. This is a practical default for this benchmark, not a universal
+integration guarantee. Check larger banks and independent scrambles for more
+informative records or more restrictive eligibility.
+
+With normalized eligibility weights `w`, predicted measurements
+`y`, and independent patient measurement covariance `R`:
+
+```python
+from bayes_vpop.cohorts import weighted_mean_moments
+from bayes_vpop.integration import gaussian_base_draws
+
+base_draws = gaussian_base_draws(8192, dimension=8, seed=42)  # create once
+mean, covariance = weighted_mean_moments(y, n=30, weights=w, observation_covariance=R)
+# mean = sum_j w_j y_j
+# covariance = (sum_j w_j (y_j - mean)(y_j - mean).T + R) / 30
+```
+
+These are exact moments for the finite weighted bank, assuming iid cohort members
+and zero-mean independent measurement errors with common covariance `R`. They
+preserve cross-measurement covariance and real cohort size without cohort
+resampling. The candidate bank and Gaussian summary likelihood remain approximations.
+Other summaries or nonlinear transforms of a cohort mean need their own treatment.
+Invalid weight rows return NaN moments; likelihood callers must reject them.
+
+Use `--aggregate-method bootstrap --bank-method random --bootstraps 256` to retain
+the earlier benchmark path. Existing bootstrap likelihood APIs are unchanged.
+Sobol banks require powers of two; doubling with the same seed preserves the
+smaller bank as a prefix. Independent scrambles provide integration-error checks.
+
+The benchmark fits all 16 population coordinates with AIES differential-evolution
+moves, comparing IPD-only, aggregate-only, and combined evidence. Each fit uses
+independent ensembles; combined fits also use a doubled bank and an independent
+bank. Each proposal shares a virtual-patient bank across studies, with separate
+eligibility weights. Base deviates stay fixed during fits, as do uniforms when
+using the optional bootstrap path.
+No study effects or omitted-direction correction are used.
+
+Outputs include observations, posterior arrays indexed by ensemble/walker/iteration,
+source hashes, emulator error on generated data patients, and a JSON report of
+ensemble agreement, temporal drift, and bank sensitivity. Split R-hat and effective
+sample size are calculated separately for each fixed walker index across independent
+ensembles; interacting walkers are not pooled as independent chains. These checks
+do not automatically establish convergence. Analytic Gaussian tests separately check likelihood
+composition and the cohort-size dependence of biological and measurement variance.
+
+To compare ordinary and Sobol banks at identical parameter points without MCMC:
+
+```sh
+PYTHONPATH=src /path/to/bayes-vpop-paper/.venv/bin/python examples/mixed_evidence.py \
+  --paper-root /path/to/bayes-vpop-paper --output output/integration-audit \
+  --integration-check --audit-posterior output/mixed-evidence/base_combined.npz
+```
+
+Omit `--audit-posterior` to use fixed local probes instead of saved posterior
+points. The audit uses four seeds per method/size, two independent larger Sobol
+references, and checks gradients against finite differences. It reports errors
+in log-likelihood differences from a fixed anchor and the effective number of
+candidates explaining each patient. This separates integration error from MCMC
+error. It does not establish posterior-wide accuracy or NUTS performance.
+
+To compare NUTS and corrected AIES on combined evidence, using exactly the saved
+observations from an earlier benchmark:
+
+```sh
+PYTHONPATH=src /path/to/bayes-vpop-paper/.venv/bin/python examples/mixed_evidence.py \
+  --paper-root /path/to/bayes-vpop-paper --output output/sampler-comparison \
+  --compare-samplers --observations output/mixed-evidence/observations.npz \
+  --patients 8192 --warmup 300 --samples 500 --nuts-chains 2
+```
+
+This uses float64, direct mean moments, and the same Sobol bank for both samplers,
+then repeats with an independent bank. NUTS adapts a dense mass matrix; AIES uses
+differential-evolution moves and the paper's sampler regression guard. Reports
+include posterior agreement, divergences, tree-depth hits, diagnostics, and
+estimated effective samples per second for posterior means. For AIES, the latter
+uses time batches of ensemble averages to account for interacting walkers.
+Runtime includes compilation and warmup; short runs and autocorrelation beyond
+the batch length can make efficiency estimates unreliable.
+
+## Reusable validation
+
+`make test` runs the fast synthetic regression suite. `make validate` stages a
+versioned snapshot and submits the full Rockfish CPU suite: fast tests, 32
+prior-predictive recovery/calibration datasets against an analytic reference,
+and integration stress in 1, 2, 4, and 8 latent dimensions. Each run records seeds,
+source hashes, observations, posterior draws, and explicit regression gates.
+Submission success is not a validation verdict; the dependent report job produces
+the final PASS/FAIL assessment and records failures without dropping replicates.
+
+See [the validation guide](validation/README.md) for commands, scope, thresholds,
+and how to add cases when introducing new inference machinery. Run fast tests on
+routine changes and the full suite before accepting changes to inference behavior.
+
+## Cohort integration and reduction
+
+The recommended aggregate-mean path is `weighted_mean_moments`, also the default
+in the mixed-evidence benchmark. With smooth eligibility and a differentiable
+simulator, use NUTS and check both MCMC convergence and candidate-bank sensitivity.
+Direct moments are exact for the finite bank; the Gaussian likelihood for a
+cohort mean and the population integration remain approximations.
+
+Current development is restricted to synthetic validation of the inference
+machinery; real-data ingestion and calibration are deferred. The joint-observation
+tests additionally compare linked Gaussian measurements and multinomial counts
+against independent quadrature, including missing modalities and smooth selection.
+
+The validation scripts cover three complementary checks:
+
+- `hpc/bank-sensitivity-rockfish.sbatch`: four-chain NUTS fits at 2,048, 8,192,
+  and 32,768 candidates, each with two independent Sobol scrambles and identical
+  saved Kirschner–Panetta observations.
+- `examples/validate_population.py recovery`: four nonzero population truths,
+  comparing integrated and analytic Gaussian likelihoods under smooth selection.
+  These are recovery smoke checks, not a coverage study.
+- `examples/validate_population.py stress` and `counts`: linked-record integration
+  under changing record length, measurement noise, and eligibility concentration;
+  and logistic-normal multinomial population recovery with independent banks.
+
+`hpc/population-validation-rockfish.sbatch` runs the recovery and observation checks
+as a CPU array. `examples/summarize_population_validation.py` assembles their reports
+with the bank-sensitivity results. Both Slurm scripts use the staged comparison
+directory's environment and paper assets. Each output directory must be new.
 
 Inputs must contain valid cohort sizes, observable indices, and finite values
 in each transform's domain. Eligibility weights must be nonnegative with positive
