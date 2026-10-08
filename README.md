@@ -45,6 +45,7 @@ model = make_model(likelihood, dimension=1)
 | `likelihood` | Untransformed finite-cohort summaries and synthetic likelihood |
 | `cohorts` | Transformed summaries, weighted resampling, direct mean moments, joint covariance |
 | `observations` | Masked Gaussian records, multinomial counts, and grouped beta-binomial counts |
+| `evidence` | Table-defined sums and ratios within explicit measurement contexts |
 | `integration` | Fixed Gaussian/Sobol banks, eligibility-normalized patient likelihoods |
 | `reduction` | Whitened sensitivity bases and omitted-coordinate covariance |
 | `reconstruction` | Conditional Gaussian draws in omitted directions |
