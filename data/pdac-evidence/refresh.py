@@ -12,9 +12,11 @@ from pathlib import Path
 import yaml
 
 TABLE_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(TABLE_DIR.parents[1] / 'src'))
+from bayes_vpop.evidence import validate_observables
 
-FIELDS = 'evidence_id observable_id statistic value status n_patients cohort_id scenario_id patient_id roi_id timepoint denominator source'.split()
-OBS_FIELDS = 'observable_id label units formula mapping_status implementation constants notes'.split()
+FIELDS = 'evidence_id observable_id statistic value status n_patients cohort_id scenario_id patient_id roi_id timepoint source'.split()
+OBS_FIELDS = 'observable_id label units operation operands model_formula model_mapping_status implementation constants notes'.split()
 SCENARIO_FIELDS = 'scenario_id campaign_alias start_day stop_day protocol_file'.split()
 
 
@@ -66,9 +68,10 @@ def canonical(root):
         growth = target.target_id == 'tumor_diameter_growth'
         observables.append(dict(
             observable_id=target.target_id, label=target.target_id, units=target.units,
-            formula=('365 * (D(t1) - D(t0)) / (t1 - t0); D(t) = 2 * cbrt(3 * V_T(t) / (4 * pi))'
+            operation='', operands='',
+            model_formula=('365 * (D(t1) - D(t0)) / (t1 - t0); D(t) = 2 * cbrt(3 * V_T(t) / (4 * pi))'
                      if growth else formula(obs['code'])),
-            mapping_status='implemented',
+            model_mapping_status='implemented',
             implementation=('pdac-paper/reduce/reduce_species.py:tumor_diameter_growth' if growth
                             else 'pdac-paper/' + path.relative_to(root).as_posix() + '#observable.code'),
             constants=json.dumps({x['name']: {'value': x['value'], 'units': x.get('units', '')}
@@ -88,7 +91,7 @@ def canonical(root):
                          patient_id='', roi_id='',
                          timepoint=('pre-day-90 interval' if r.target_id == 'tumor_diameter_growth'
                                     else f"{obs.get('readout_time', '')} {obs.get('readout_time_unit', '')}".strip()),
-                         denominator='', source='pdac-paper/' + path.relative_to(root).as_posix()))
+                         source='pdac-paper/' + path.relative_to(root).as_posix()))
     return rows, observables
 
 
@@ -121,6 +124,7 @@ def unique(rows, key):
 def validate(rows, observables, protocols):
     unique(rows, 'evidence_id')
     obs_ids = unique(observables, 'observable_id')
+    validate_observables(observables)
     scenario_ids = unique(protocols, 'scenario_id')
     for r in rows:
         if set(r) != set(FIELDS) or None in r.values():
@@ -138,21 +142,20 @@ def validate(rows, observables, protocols):
             raise ValueError(f'{eid}: canonical rows must come from the corpus')
         if not r['source']:
             raise ValueError(f'{eid}: missing source')
-        for field in ('n_patients', 'denominator'):
-            if r[field] and (not r[field].isdigit() or int(r[field]) < 1):
-                raise ValueError(f'{eid}: invalid {field}')
+        if r['n_patients'] and (not r['n_patients'].isdigit() or int(r['n_patients']) < 1):
+            raise ValueError(f'{eid}: invalid n_patients')
         if r['value'] and not math.isfinite(float(r['value'])):
             raise ValueError(f'{eid}: nonfinite value')
         if r['statistic'] == 'count' and r['value']:
             value = float(r['value'])
             if value < 0 or not value.is_integer() or not r['patient_id'] or not r['roi_id']:
                 raise ValueError(f'{eid}: invalid linked count')
-            if r['denominator'] and value > int(r['denominator']):
-                raise ValueError(f'{eid}: count exceeds denominator')
     for o in observables:
-        if o['mapping_status'] not in {'implemented', 'needs_mapping', 'proposed'}:
+        if set(o) != set(OBS_FIELDS) or None in o.values():
+            raise ValueError('Unexpected columns or malformed observable row')
+        if o['model_mapping_status'] not in {'implemented', 'needs_mapping', 'proposed'}:
             raise ValueError('Unknown mapping status')
-        if o['mapping_status'] == 'implemented' and (not o['formula'] or not o['implementation']):
+        if o['model_mapping_status'] == 'implemented' and (not o['model_formula'] or not o['implementation']):
             raise ValueError('Implemented observable lacks formula or source')
 
 
@@ -165,6 +168,11 @@ def main():
     existing = read_csv(TABLE_DIR / 'evidence.csv')
     previous_obs = read_csv(TABLE_DIR / 'observables.csv')
     rows, obs = canonical(args.pdac_root.resolve())
+    previous_by_id = {r['observable_id']: r for r in previous_obs}
+    for row in obs:
+        previous = previous_by_id.get(row['observable_id'], {})
+        for field in ('operation', 'operands'):
+            row[field] = previous.get(field, '')
     ids = {r['observable_id'] for r in obs}
     obs += [r for r in previous_obs if r['observable_id'] not in ids]
     rows += [r for r in existing if not r['evidence_id'].startswith('summary/')]

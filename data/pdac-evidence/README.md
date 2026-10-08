@@ -2,12 +2,13 @@
 
 These working tables are kept in Bayes-VPop for now:
 
-- [evidence.csv](evidence.csv): 651 rows, with the agreed 13 columns. The 93
+- [evidence.csv](evidence.csv): 651 rows, with 12 columns. The 93
   canonical statistics, 544 IMC category counts, and 14 pending endpoints retain
   their original values.
-- [observables.csv](observables.csv): formulas, units, constants and implementation
-  references. There are 37 implemented mappings, 30 endpoints needing mappings,
-  and two proposed conditional CD4/CD8 fractions.
+- [observables.csv](observables.csv): evidence derivations, model formulas, units,
+  constants and implementation references. There are 37 implemented model
+  mappings, 32 endpoints needing mappings, and one proposed conditional CD8
+  fraction. Evidence derivations do not change model-mapping status.
 - [scenarios.csv](scenarios.csv): the five protocols currently defined in
   `qspio-pdac`, with the campaign aliases recorded separately.
 
@@ -32,10 +33,74 @@ values. A measured zero is `0`. Filling a blank does not admit evidence to a fit
 
 Cohort/patient/ROI IDs preserve linkage. IMC rows within an ROI form a single
 16-category vector; multiple ROIs share donor parameters. Do not sum patient
-counts across these rows. Denominators include all source-annotated cells,
-including Artifact, and are not sampled tissue areas. The proposed CD4/CD8
-fractions require selecting those two counts and recomputing their denominator.
-Do not fit those fractions and the same underlying counts independently.
+counts across these rows. `imc_total_segmented_cells` sums all 16 source
+categories, including Artifact, and is not a sampled tissue area. Raw counts are not tissue
+densities. A complete 16-category measurement model is not implemented. ROI
+variability needs review; treatment context is unverified, so IMC scenarios remain
+blank.
+The proposed CD8 fraction selects CD4 and CD8 counts and recomputes their total.
+Do not fit it and the same underlying counts independently. CD4's fraction is
+its complement and is not a separate catalog endpoint.
+
+Denominators are ordinary observables referenced by ratio definitions. Reconstructible
+totals use `sum`; separately reported totals or sampled areas belong in measurement
+rows with their own observable IDs and units. There is no dedicated denominator
+column in `evidence.csv`. The original reported IMC totals remain in the extraction
+snapshot and are checked against the derived sums.
+
+## Deriving observables from measurements
+
+`operation` and `operands` describe evidence derivations. Blank fields denote a
+direct measurement. `sum` takes at least two observable IDs; `ratio` takes exactly
+two, in numerator/denominator order. `operands` is a JSON list inside the CSV
+cell. References may point to other derived observables:
+
+| observable_id | operation | operands |
+| --- | --- | --- |
+| imc_cd4_cd8_count | sum | `["imc_cd4_t_cells", "imc_cd8_t_cells"]` |
+| imc_cd8_given_tcells | ratio | `["imc_cd8_t_cells", "imc_cd4_cd8_count"]` |
+
+`model_formula` describes the model-output mapping and `model_mapping_status`
+records its implementation status. Neither is evaluated by the evidence resolver.
+The absolute ROI counts still lack model mappings. The CD8 fraction retains its
+proposed model formula and unresolved annotation and treatment assumptions.
+
+From the repository root, with `src` on the Python path:
+
+```python
+import csv
+from bayes_vpop.evidence import derive_observable
+
+with open('data/pdac-evidence/evidence.csv', newline='') as f:
+    evidence = list(csv.DictReader(f))
+with open('data/pdac-evidence/observables.csv', newline='') as f:
+    observables = list(csv.DictReader(f))
+
+derived = derive_observable(
+    evidence, observables, 'imc_cd8_given_tcells',
+    sample_keys=('cohort_id', 'patient_id', 'roi_id', 'scenario_id', 'timepoint'),
+)
+```
+
+Each returned dictionary contains those context keys, `observable_id`, `value`,
+`numerator`, `denominator`, and contributing `evidence_ids`. The 34 ROI rows stay
+linked to nine donors. Use the component values for count likelihoods, with the
+existing array validators; derived fractions are not additional independent data.
+The original all-segmented-cell denominator is not used in this derivation.
+
+Sample keys must identify a single measurement context. Duplicate measurements
+fail rather than being pooled. Blank context values match literally; they do not
+resolve unknown scenarios or times. Missing rows or blank values propagate as
+`None`, while measured zeros remain zero. A zero denominator makes the ratio
+`None` but preserves the numerator and denominator, including valid `(0, 0)`
+count pairs. Convert missing components to masked array entries during setup.
+Contexts with no relevant measurements cannot be inferred and are not emitted.
+
+The same operations support count/area densities and continuous-measurement
+ratios. The fit must check component units and their scientific meaning before
+choosing a likelihood. Use individual measurements; transforming cohort summary
+statistics does not recover individual-level evidence. Cross-time changes and
+cross-sample pairings require separate support.
 
 ## Using and maintaining the formulas
 
@@ -60,7 +125,9 @@ Correct canonical summaries or formulas in the PDAC source YAML, then refresh:
 ```
 
 Omit `--check` to regenerate canonical rows/formulas and the scenario catalog.
-The refresh preserves additional evidence and observable definitions. The model
+The refresh preserves additional evidence and observable definitions. Model
+formulas for canonical observables are refreshed from source; locally defined
+`operation` and `operands` are preserved for those observables too. The model
 checkout defaults to the PDAC checkout's sibling `qspio-pdac`; use `--model-root`
 to override it. These are optional application-data checks, separate from the
 generic Bayes-VPop tests:
