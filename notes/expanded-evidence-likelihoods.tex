@@ -11,7 +11,7 @@
 \newcommand{\pkg}{\texttt{bayes-vpop}}
 \title{Accommodating richer evidence in Bayes-VPop\\\large Data structures, likelihoods, and implementation priorities}
 \author{Design note}
-\date{September 15, 2026}
+\date{Updated October 7, 2026}
 \begin{document}
 \maketitle
 
@@ -20,9 +20,9 @@ The next extension of \pkg{} should support individual patient records, repeated
 
 The inferential target at this stage is the population-level parameters governing the distribution of patient characteristics, together with any required observation-model nuisance parameters. Individual patient data inform that population distribution through likelihoods that integrate out latent patient parameters. Patient-specific parameter inference and personalized prediction are deferred to a later extension. Study-level random effects are also deferred: they are important sources of variation, but the current priority is incorporating richer evidence. Any later study effects will need explicit scientific meanings and checks that they do not absorb biological information.
 
-This is a design proposal; most capabilities described below remain planned. The package baseline is commit \texttt{f83dfd9}. Its likelihood paths evaluate means, standard deviations, quantiles, and related finite-cohort statistics using Gaussian synthetic likelihoods. They represent covariance among summary statistics; the baseline does not provide patient-record likelihoods.
+This note records the implemented subset and the remaining design proposals. The original package baseline, commit \texttt{f83dfd9}, evaluates means, standard deviations, quantiles, and related finite-cohort statistics using Gaussian synthetic likelihoods. It represents covariance among summary statistics; patient-record likelihoods were added subsequently.
 
-The initial path now provides masked patient records, conditional Gaussian measurements, and multinomial count records in \texttt{observations}, with normalized population integration in \texttt{integration}. Application-supplied eligibility masks or nonnegative weights can be shared or patient-specific. The resulting scalar likelihood connects to the existing population model. Direct aggregate-mean moments and smooth eligibility support NUTS; corrected AIES remains available for comparison. Broader observation families and application-level validation remain planned. The baseline summary covariance describes finite-cohort sampling variability; it is not a separate measurement-error model.
+The implemented path provides masked Gaussian records, multinomial counts, and grouped beta-binomial counts in \texttt{observations}, with normalized population integration in \texttt{integration}. Grouped counts support shared or donor-specific concentrations; a NumPyro example supplies the shrinkage hierarchy. Application-supplied eligibility weights can be shared or patient-specific. Direct aggregate-mean moments and smooth eligibility support NUTS; corrected AIES remains available for comparison. Broader observation families and real-data calibration remain planned. Summary covariance describes finite-cohort sampling variability; it is not a separate measurement-error model.
 
 The motivation is the PDAC evidence audit conducted August 31--September 1, 2026. Dataset descriptions below summarize that audit, rather than a fresh source verification. The proposed abstractions should apply to other diseases and simulators.
 
@@ -101,9 +101,9 @@ The completed four-chain bank-sensitivity study supports 8,192 scrambled Sobol c
 
 Retain corrected AIES with differential-evolution moves as a comparison sampler. Inverse-CDF weighted cohort resampling is discontinuous. Direct moments remove this discontinuity for means; with smooth eligibility and differentiable predictions, NUTS is the preferred path for the validated benchmark. Hard eligibility thresholds can still introduce jumps and need separate treatment. A sampler change does not remove candidate-bank error.
 
-Use the paper's corrected NumPyro environment and verify the complementary-ensemble update before sampling. The workspace's PyPI NumPyro 0.21.0 fails the paper regression check; posterior samples from that implementation must not be used. Both example scripts now enforce the check.
+For AIES, use the paper's corrected NumPyro environment and verify the complementary-ensemble update before sampling. The workspace's PyPI NumPyro 0.21.0 fails the paper regression check; AIES posterior samples from that implementation must not be used. Both AIES examples enforce the check.
 
-The MCMC state contains population parameters and any inferred observation-model nuisance parameters. Integrating out latent patient parameters means that adding real patients does not add patient-specific coordinates to the chain. The main effects are:
+The MCMC state contains population parameters and any inferred observation-model nuisance parameters. Latent biological patient parameters are integrated out. A donor-specific observation hierarchy can nevertheless add nuisance coordinates, such as the concentration offsets below. The main effects are:
 \begin{itemize}
 \item \textbf{Higher cost per proposal:} compare each real patient's record with many virtual patients, reusing simulations where possible.
 \item \textbf{Potentially stronger constraints:} joint measurements can identify population associations that marginal summaries miss, although richer data do not guarantee identifiability.
@@ -120,7 +120,35 @@ For cell counts $\mathbf c_{ir}$ in ROI $r$ of patient $i$, an initial model is
 \end{equation}
 A Dirichlet-multinomial can add overdispersion. Shared patient-level effects or patient parameters couple ROIs; overdispersion alone does not establish the required hierarchy. For positive continuous compositions, a logistic-normal model works in $K-1$ log-ratio coordinates. Zeros require a stated count, detection, or structural-zero model rather than an arbitrary pseudocount by default.
 
-Donor-level aggregation is a useful first implementation if it retains relevant sampling uncertainty and specifies how regions are weighted. Pooling all cells across patients would weight donors by sampling effort. Spatial proximity and cell neighborhoods require separate observation mappings; having a vascular compartment does not itself make spatial distances valid calibration targets.
+Pooling all cells across patients would weight donors by sampling effort. Retaining the regions also permits estimation of within-donor variability. Spatial proximity and cell neighborhoods require separate observation mappings; having a vascular compartment does not itself make spatial distances valid calibration targets.
+
+\subsection{Implemented grouped binary counts}
+Let $y_{ir}$ be the CD8 count and $n_{ir}$ the CD4-plus-CD8 count in donor $i$, region $r$. A candidate patient's mechanistic parameters $\theta_i$ predict the mean fraction $p_i=g(\theta_i)$. Each region has a latent fraction drawn from $\operatorname{Beta}(\kappa_i p_i,\kappa_i(1-p_i))$ and binomial counts conditional on that fraction. Integrating out the regional fraction gives
+\begin{equation}
+ y_{ir}\mid\theta_i,\kappa_i,n_{ir}
+ \sim\operatorname{BetaBinomial}\bigl(n_{ir},\kappa_i p_i,\kappa_i(1-p_i)\bigr).
+\end{equation}
+The denominator retains counting uncertainty; $\kappa_i$ controls additional regional variation. This conditions on CD4-plus-CD8 totals and does not constrain absolute T-cell abundance.
+
+The shared model uses $\kappa_i=\exp(\mu_\kappa)$. The hierarchical alternative uses
+\begin{equation}
+ \log\kappa_i=\mu_\kappa+\tau_\kappa z_i,
+ \qquad z_i\sim\mathcal N(0,1),\qquad \tau_\kappa\geq0.
+\end{equation}
+Small $\tau_\kappa$ shrinks donor concentrations toward a common value. The example uses $\mu_\kappa\sim\mathcal N(\log20,1)$ and $\tau_\kappa\sim\operatorname{HalfNormal}(0.5)$, with normal scales expressed as SDs. These are illustrative priors, exposed as arguments rather than imposed by the likelihood. Donor heterogeneity is assumed independent of biological patient parameters. Three or four ROIs per donor provide limited information about each concentration, even with many cells; hyperprior sensitivity remains important.
+
+Regions are conditionally independent given their donor's parameters and concentration. Their likelihoods must be multiplied before integrating over biological patient parameters:
+\begin{equation}
+ L(\phi,\boldsymbol\kappa)=
+ \prod_i\int\left[\prod_r
+ p(y_{ir}\mid n_{ir},g(\theta),\kappa_i)\right]
+ p(\theta\mid\phi,\text{eligible}_i)\,d\theta.
+\end{equation}
+The hierarchy's prior factors are supplied separately by NumPyro. It does not introduce an independent population draw for each ROI or cell, nor account for additional spatial dependence or biased ROI selection.
+
+\path{grouped_binomial_records} accepts count and denominator arrays $(P,R)$ plus a matching Boolean mask. \path{grouped_beta_binomial_patient_log_likelihood} accepts predicted mean fractions $(V,)$ or $(P,V)$ and a scalar concentration or donor vector $(P,)$. It returns $(P,V)$ conditional log-likelihoods for the existing integration interface. Missing regions and observed zero-trial regions contribute zero. Observed counts must be integers in $[0,n]$; probabilities must lie strictly in $(0,1)$ and concentrations be finite and positive. Exact endpoint probabilities are not implemented as degenerate beta limits.
+
+The core addition is one record constructor and one likelihood function. Priors and population simulation stay in \path{examples/grouped_counts.py}; no new inference framework or region-level latent sampling is needed. Larger compositions, spatial effects, and scientifically justified assay mappings remain separate work.
 
 Similarly, RNA abundance, Olink assay values, flow-cytometry fractions, and tissue concentrations are different measurement scales. \pkg{} can evaluate generic measurement models, but the application must supply scientifically justified conversions or nuisance-parameter mappings. An omics signal is not automatically a concentration or kinetic rate.
 
@@ -191,7 +219,11 @@ PanTrack & Repeated lesion measurements and scan/lesion hierarchy & Imaging extr
 \subsection{Validation criteria for implementation}
 The current validation suite separates candidate-bank sensitivity, recovery, and record-level integration stress. The Kirschner--Panetta sensitivity study uses identical saved observations and candidate banks of 2,048, 8,192, and 32,768 patients. Each size has two independent Sobol scrambles and four NUTS chains per fit (500 warmup and 1,500 retained iterations). A selected Gaussian population supplies an analytic joint-record likelihood for four nonzero-truth recovery examples and fixed-point stress checks. The latter vary linked record length (1, 4, or 12), measurement SD (0.05 or 0.20), and smooth eligibility concentration. These one-dimensional reference problems isolate integration error; they do not certify integration in the eight-dimensional mechanistic model. Four fixed-truth examples are too few to establish interval coverage.
 
-The initial multinomial path represents one exhaustive category-count vector per real patient, with the denominator given by its sum. It returns the same patient-by-candidate log-likelihood array as Gaussian records. Whole missing records may be masked; partially missing or overlapping categories need an explicit observation model. Category probabilities must be normalized, and all counts from a patient are combined before population integration. A two-category logistic-normal synthetic example checks population recovery and independent-bank agreement; numerical integration under a uniform probability distribution is also checked against the analytic beta-binomial law. Tissue-region hierarchy and extra-multinomial variability remain application-specific extensions.
+The initial multinomial path represents one exhaustive category-count vector per real patient, with the denominator given by its sum. It returns the same patient-by-candidate log-likelihood array as Gaussian records. Whole missing records may be masked; partially missing or overlapping categories need an explicit observation model. Category probabilities must be normalized, and all counts from a patient are combined before population integration. A two-category logistic-normal synthetic example checks population recovery and independent-bank agreement; numerical integration under a uniform probability distribution is also checked against the analytic beta-binomial law. The grouped binary extension above adds regional variability; a general multivariate composition hierarchy remains planned.
+
+The grouped-count implementation passes independent probability, quadrature, gradient, missingness, and NumPyro joint-density checks; the complete fast suite now has 63 tests. Shared and hierarchical examples each ran four chains with 500 warmup and 1,000 retained draws per chain: maximum $\hat R<1.002$, minimum reported ESS above 3,000, and no divergences or tree-depth hits. These demonstrate sampling on one synthetic nine-donor dataset, not repeated-simulation calibration or posterior bank convergence.
+
+An additional 96-case grouped-count audit varies shared versus donor-specific concentrations, cell totals, and candidate-bank sizes, using three population probes and independent adaptive quadrature. The error target is 0.05 in log-likelihood ratios. Some shared-concentration cases failed at 8,192 candidates (worst error 0.0912); one still failed at 32,768 (0.0537). All gated 131,072-candidate cases passed (worst error 0.0105). Smaller-bank results are retained rather than discarded. Concentrations are fixed at each probe: this checks conditional population integration, not recovery of the concentration hierarchy. A larger bank here is a computational requirement of these demanding probes, not a universal recommendation. The existing full Gaussian calibration campaign was not rerun for this addition.
 
 The completed Gaussian recovery checks give integrated-versus-analytic posterior mean differences below 0.025 posterior SD and SD differences below 3.6\%; both known coordinates fall inside their 90\% intervals in all four examples. The fixed-point IPD stress sweep has worst log-likelihood-ratio errors of 0.564, 0.0073, and 0.0020 at 2,048, 8,192, and 32,768 candidates, respectively. Multinomial recovery has maximum split-$\hat R$ below 1.002, no divergences or tree-depth hits, and independent-bank mean differences below 0.010 posterior SD. Both known coordinates lie inside the 90\% intervals. These are initial validation results; the larger mechanistic-model bank-sensitivity fits are tracked separately.
 
@@ -202,7 +234,9 @@ Use analytically tractable examples to check population integration and censorin
 \section{Where to start}
 Validation is now organized as a reusable two-tier suite: \texttt{make test} runs fast synthetic regressions, while \texttt{make validate} submits a versioned Rockfish CPU campaign. The latter uses 32 prior-predictive datasets with analytic and integrated likelihood fits, plus stress checks in 1, 2, 4, and 8 latent dimensions. Configuration, seeds, source hashes, observations, and chain outputs are retained. Predeclared gates check MCMC diagnostics, analytic agreement, interval calibration, and accuracy in benign integration cases; difficult stress cases report the limits of the fixed bank. Thirty-two datasets supply a coarse calibration screen rather than precise coverage assurance. New inference components should add reference tests and relevant recovery or stress cases to this suite.
 
-The current scope is inference machinery and synthetic validation. Dataset-specific ingestion and calibration are deferred. The initial candidate-bank sensitivity study is complete. Next assess repeated-simulation calibration and coverage, extend integration stress checks to multiple latent dimensions, and check sensitivity to observation-model misspecification before introducing additional hierarchy or aggregate-moment formulas.
+The current fitting scope is inference machinery and synthetic validation; real-data calibration is deferred. Evidence collection is tracked for now in \path{data/pdac-evidence/}: a 13-column evidence table retains 93 canonical statistics, 544 IMC region/category counts, and 14 pending endpoints. Separate observable and scenario catalogs reference formulas and actual model protocols. Unresolved treatment scenarios and observation mappings stay explicit. Source-backed PDAC records and runnable protocols remain owned by their application repositories.
+
+Next assess prior sensitivity and repeated-simulation calibration of the concentration hierarchy, inspect predictive within-donor variation, and test observation-model misspecification. The grouped-count integration checks are now part of the reusable validation suite alongside the existing Gaussian checks in multiple latent dimensions.
 
 Define observation structure and distributions together in one small, working path through population integration before expanding the API:
 \begin{enumerate}
@@ -214,6 +248,6 @@ Define observation structure and distributions together in one small, working pa
 
 The interface follows a short sequence: observations and predictions produce conditional patient log-likelihoods, which population integration converts to a population log-likelihood. Distributions evaluate probabilities; observation structure defines grouping; integration averages over the population.
 
-The initial implementation supports joint continuous records and multinomial count records through the same population-integration interface. Synthetic checks now combine both observation families within each patient and agree with independent quadrature under smooth eligibility. They also confirm that a missing modality contributes no information and that separately integrating linked modalities changes the likelihood. Dataset ingestion, nested tissue hierarchy, survival, and additional aggregate-moment formulas remain later extensions.
+The implementation supports joint continuous records, multinomial counts, and grouped beta-binomial counts through the same population-integration interface. Synthetic checks preserve patient linkage and missingness and compare integration with independent references. Real-data calibration, broader tissue hierarchies, survival, and additional aggregate-moment formulas remain later extensions.
 
 \end{document}
