@@ -1,0 +1,652 @@
+evidence_id,observable_id,statistic,value,status,n_patients,cohort_id,scenario_id,patient_id,roi_id,timepoint,denominator,source
+summary/PDAC_VT_IL6_tumor_tissue_diagnosis_GhassemZadeh2017/q0.5,PDAC_VT_IL6_tumor_tissue_diagnosis_GhassemZadeh2017,q0.5,0.117115,canonical,12,ghassemzadeh2017,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/PDAC_VT_IL6_tumor_tissue_diagnosis_GhassemZadeh2017_PDAC_deriv001.yaml
+summary/PDAC_VT_IL6_tumor_tissue_diagnosis_GhassemZadeh2017/iqr,PDAC_VT_IL6_tumor_tissue_diagnosis_GhassemZadeh2017,iqr,0.211788,canonical,12,ghassemzadeh2017,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/PDAC_VT_IL6_tumor_tissue_diagnosis_GhassemZadeh2017_PDAC_deriv001.yaml
+summary/apc_maturation_ratio/q0.5,apc_maturation_ratio,q0.5,0.0142857,canonical,113,liudahl2021,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/apc_maturation_ratio_PDAC_deriv001.yaml
+summary/cd4_pct_nonLA_gvax_d21/q0.25,cd4_pct_nonLA_gvax_d21,q0.25,0.0432,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/cd4_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/cd4_pct_nonLA_gvax_d21/q0.5,cd4_pct_nonLA_gvax_d21,q0.5,0.0549,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/cd4_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/cd4_pct_nonLA_gvax_d21/q0.75,cd4_pct_nonLA_gvax_d21,q0.75,0.0609,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/cd4_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/cd4_pct_nonLA_gvax_nivo_d21/q0.25,cd4_pct_nonLA_gvax_nivo_d21,q0.25,0.048175,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/cd4_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/cd4_pct_nonLA_gvax_nivo_d21/q0.5,cd4_pct_nonLA_gvax_nivo_d21,q0.5,0.07845,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/cd4_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/cd4_pct_nonLA_gvax_nivo_d21/q0.75,cd4_pct_nonLA_gvax_nivo_d21,q0.75,0.089825,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/cd4_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/cd8_density_baseline_jansen2021_dog1neg/mean,cd8_density_baseline_jansen2021_dog1neg,mean,227.7,canonical,368,jansen2021_dog1_neg,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_density_baseline_jansen2021_dog1neg.yaml
+summary/cd8_density_baseline_jansen2021_dog1neg/se,cd8_density_baseline_jansen2021_dog1neg,se,15.0,canonical,368,jansen2021_dog1_neg,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_density_baseline_jansen2021_dog1neg.yaml
+summary/cd8_density_baseline_jansen2021_dog1pos/mean,cd8_density_baseline_jansen2021_dog1pos,mean,220.1,canonical,76,jansen2021_dog1_pos,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_density_baseline_jansen2021_dog1pos.yaml
+summary/cd8_density_baseline_jansen2021_dog1pos/se,cd8_density_baseline_jansen2021_dog1pos,se,33.0,canonical,76,jansen2021_dog1_pos,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_density_baseline_jansen2021_dog1pos.yaml
+summary/cd8_exhausted_fraction_shen2017/mean,cd8_exhausted_fraction_shen2017,mean,0.3062,canonical,94,shen2017_pd1,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_exhausted_fraction_PDAC_deriv002.yaml
+summary/cd8_exhausted_fraction_shen2017/sd,cd8_exhausted_fraction_shen2017,sd,0.168,canonical,94,shen2017_pd1,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_exhausted_fraction_PDAC_deriv002.yaml
+summary/cd8_pct_baseline_li2022/q0.25,cd8_pct_baseline_li2022,q0.25,0.008935,canonical,16,li2022_baseline,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_pct_baseline_li2022_PDAC_deriv001.yaml
+summary/cd8_pct_baseline_li2022/q0.5,cd8_pct_baseline_li2022,q0.5,0.017095,canonical,16,li2022_baseline,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_pct_baseline_li2022_PDAC_deriv001.yaml
+summary/cd8_pct_baseline_li2022/q0.75,cd8_pct_baseline_li2022,q0.75,0.028945,canonical,16,li2022_baseline,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_pct_baseline_li2022_PDAC_deriv001.yaml
+summary/cd8_pct_nonLA_gvax_d21/q0.25,cd8_pct_nonLA_gvax_d21,q0.25,0.0232,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/cd8_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/cd8_pct_nonLA_gvax_d21/q0.5,cd8_pct_nonLA_gvax_d21,q0.5,0.0804,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/cd8_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/cd8_pct_nonLA_gvax_d21/q0.75,cd8_pct_nonLA_gvax_d21,q0.75,0.1022,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/cd8_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/cd8_pct_nonLA_gvax_nivo_d21/q0.25,cd8_pct_nonLA_gvax_nivo_d21,q0.25,0.0544,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/cd8_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/cd8_pct_nonLA_gvax_nivo_d21/q0.5,cd8_pct_nonLA_gvax_nivo_d21,q0.5,0.08185,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/cd8_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/cd8_pct_nonLA_gvax_nivo_d21/q0.75,cd8_pct_nonLA_gvax_nivo_d21,q0.75,0.130575,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/cd8_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/cd8_terminal_exhausted_fraction_freedpastor2021/q0.25,cd8_terminal_exhausted_fraction_freedpastor2021,q0.25,0.1966,canonical,8,freed_pastor2021_cd8_terminal,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_terminal_exhausted_fraction_freedpastor2021.yaml
+summary/cd8_terminal_exhausted_fraction_freedpastor2021/q0.5,cd8_terminal_exhausted_fraction_freedpastor2021,q0.5,0.2337,canonical,8,freed_pastor2021_cd8_terminal,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_terminal_exhausted_fraction_freedpastor2021.yaml
+summary/cd8_terminal_exhausted_fraction_freedpastor2021/q0.75,cd8_terminal_exhausted_fraction_freedpastor2021,q0.75,0.3776,canonical,8,freed_pastor2021_cd8_terminal,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_terminal_exhausted_fraction_freedpastor2021.yaml
+summary/cd8_tpex_fraction_freedpastor2021/q0.25,cd8_tpex_fraction_freedpastor2021,q0.25,0.01,canonical,9,freed_pastor2021_cd8_tpex,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_tpex_fraction_freedpastor2021.yaml
+summary/cd8_tpex_fraction_freedpastor2021/q0.5,cd8_tpex_fraction_freedpastor2021,q0.5,0.02,canonical,9,freed_pastor2021_cd8_tpex,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_tpex_fraction_freedpastor2021.yaml
+summary/cd8_tpex_fraction_freedpastor2021/q0.75,cd8_tpex_fraction_freedpastor2021,q0.75,0.05,canonical,9,freed_pastor2021_cd8_tpex,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_tpex_fraction_freedpastor2021.yaml
+summary/cd8_treg_ratio_golesworthy2022/mean,cd8_treg_ratio_golesworthy2022,mean,9.8,canonical,166,golesworthy2022_hrd,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_treg_ratio_PDAC_deriv002.yaml
+summary/cd8_treg_ratio_golesworthy2022/sd,cd8_treg_ratio_golesworthy2022,sd,23.8,canonical,166,golesworthy2022_hrd,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cd8_treg_ratio_PDAC_deriv002.yaml
+summary/cd8exh_pct_nonLA_gvax_d21/q0.25,cd8exh_pct_nonLA_gvax_d21,q0.25,0.0041,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/cd8exh_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/cd8exh_pct_nonLA_gvax_d21/q0.5,cd8exh_pct_nonLA_gvax_d21,q0.5,0.0057,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/cd8exh_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/cd8exh_pct_nonLA_gvax_d21/q0.75,cd8exh_pct_nonLA_gvax_d21,q0.75,0.0091,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/cd8exh_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/cd8exh_pct_nonLA_gvax_nivo_d21/q0.25,cd8exh_pct_nonLA_gvax_nivo_d21,q0.25,0.0055,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/cd8exh_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/cd8exh_pct_nonLA_gvax_nivo_d21/q0.5,cd8exh_pct_nonLA_gvax_nivo_d21,q0.5,0.01095,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/cd8exh_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/cd8exh_pct_nonLA_gvax_nivo_d21/q0.75,cd8exh_pct_nonLA_gvax_nivo_d21,q0.75,0.01575,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/cd8exh_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/cdc1_density_baseline/mean,cdc1_density_baseline,mean,9.84,canonical,40,plesca2022_dc,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cdc1_density_baseline_PDAC_deriv001.yaml
+summary/cdc1_density_baseline/se,cdc1_density_baseline,se,1.16,canonical,40,plesca2022_dc,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cdc1_density_baseline_PDAC_deriv001.yaml
+summary/cdc2_density_baseline/mean,cdc2_density_baseline,mean,2.98,canonical,40,plesca2022_dc,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cdc2_density_baseline_PDAC_deriv001.yaml
+summary/cdc2_density_baseline/se,cdc2_density_baseline,se,0.597,canonical,40,plesca2022_dc,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/cdc2_density_baseline_PDAC_deriv001.yaml
+summary/collagen1_protein_level/mean,collagen1_protein_level,mean,0.2085,canonical,8,xu2017_mpm,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/collagen1_protein_level_PDAC_deriv001.yaml
+summary/collagen1_protein_level/sd,collagen1_protein_level,sd,0.045,canonical,8,xu2017_mpm,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/collagen1_protein_level_PDAC_deriv001.yaml
+summary/icaf_fraction_of_caf/q0.5,icaf_fraction_of_caf,q0.5,0.283372,canonical,215,ogawa2021_stroma,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/icaf_fraction_of_caf_PDAC_deriv001.yaml
+summary/m1_m2_ratio/q0.025,m1_m2_ratio,q0.025,0.0712913078823203,canonical,30,costa2022_neoadjuvant,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/m1_m2_ratio_PDAC_deriv001.yaml
+summary/m1_m2_ratio/q0.5,m1_m2_ratio,q0.5,0.5180452656305963,canonical,30,costa2022_neoadjuvant,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/m1_m2_ratio_PDAC_deriv001.yaml
+summary/m1_m2_ratio/q0.975,m1_m2_ratio,q0.975,3.7219099188091604,canonical,30,costa2022_neoadjuvant,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/m1_m2_ratio_PDAC_deriv001.yaml
+summary/m1_m2_ratio_gvax_nivo_d21/q0.25,m1_m2_ratio_gvax_nivo_d21,q0.25,0.2,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/m1_m2_ratio_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/m1_m2_ratio_gvax_nivo_d21/q0.5,m1_m2_ratio_gvax_nivo_d21,q0.5,0.3,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/m1_m2_ratio_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/m1_m2_ratio_gvax_nivo_d21/q0.75,m1_m2_ratio_gvax_nivo_d21,q0.75,1.575,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/m1_m2_ratio_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/m1tam_pct_nonLA_gvax_d21/q0.25,m1tam_pct_nonLA_gvax_d21,q0.25,0.0014,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/m1tam_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/m1tam_pct_nonLA_gvax_d21/q0.5,m1tam_pct_nonLA_gvax_d21,q0.5,0.0053,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/m1tam_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/m1tam_pct_nonLA_gvax_d21/q0.75,m1tam_pct_nonLA_gvax_d21,q0.75,0.0097,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/m1tam_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/m1tam_pct_nonLA_gvax_nivo_d21/q0.25,m1tam_pct_nonLA_gvax_nivo_d21,q0.25,0.002525,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/m1tam_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/m1tam_pct_nonLA_gvax_nivo_d21/q0.5,m1tam_pct_nonLA_gvax_nivo_d21,q0.5,0.0053,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/m1tam_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/m1tam_pct_nonLA_gvax_nivo_d21/q0.75,m1tam_pct_nonLA_gvax_nivo_d21,q0.75,0.01035,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/m1tam_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/m2tam_pct_nonLA_gvax_d21/q0.25,m2tam_pct_nonLA_gvax_d21,q0.25,0.0048,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/m2tam_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/m2tam_pct_nonLA_gvax_d21/q0.5,m2tam_pct_nonLA_gvax_d21,q0.5,0.0074,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/m2tam_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/m2tam_pct_nonLA_gvax_d21/q0.75,m2tam_pct_nonLA_gvax_d21,q0.75,0.0111,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/m2tam_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/m2tam_pct_nonLA_gvax_nivo_d21/q0.25,m2tam_pct_nonLA_gvax_nivo_d21,q0.25,0.002625,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/m2tam_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/m2tam_pct_nonLA_gvax_nivo_d21/q0.5,m2tam_pct_nonLA_gvax_nivo_d21,q0.5,0.00555,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/m2tam_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/m2tam_pct_nonLA_gvax_nivo_d21/q0.75,m2tam_pct_nonLA_gvax_nivo_d21,q0.75,0.016175,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/m2tam_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/pdac_peripheral_blood_total_cd8_preoperative_sierzega2016_pooled/q0.25,pdac_peripheral_blood_total_cd8_preoperative_sierzega2016_pooled,q0.25,247.74133593691016,canonical,54,sierzega2016_pooled,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/circulating_cd8_count_baseline_sierzega2016_pooled.yaml
+summary/pdac_peripheral_blood_total_cd8_preoperative_sierzega2016_pooled/q0.5,pdac_peripheral_blood_total_cd8_preoperative_sierzega2016_pooled,q0.5,357.0550368019044,canonical,54,sierzega2016_pooled,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/circulating_cd8_count_baseline_sierzega2016_pooled.yaml
+summary/pdac_peripheral_blood_total_cd8_preoperative_sierzega2016_pooled/q0.75,pdac_peripheral_blood_total_cd8_preoperative_sierzega2016_pooled,q0.75,582.2126577399615,canonical,54,sierzega2016_pooled,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/circulating_cd8_count_baseline_sierzega2016_pooled.yaml
+summary/pdac_tumor_ccl2_mcp1_concentration_ghassemzadeh2017/q0.5,pdac_tumor_ccl2_mcp1_concentration_ghassemzadeh2017,q0.5,1.22485,canonical,12,ghassemzadeh2017,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/pdac_tumor_ccl2_mcp1_concentration_ghassemzadeh2017_PDAC_deriv001.yaml
+summary/pdac_tumor_ccl2_mcp1_concentration_ghassemzadeh2017/iqr,pdac_tumor_ccl2_mcp1_concentration_ghassemzadeh2017,iqr,2.50151,canonical,12,ghassemzadeh2017,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/pdac_tumor_ccl2_mcp1_concentration_ghassemzadeh2017_PDAC_deriv001.yaml
+summary/stromal_fraction/q0.5,stromal_fraction,q0.5,0.661,canonical,142,bengtsson2026_tsp,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/stromal_fraction_PDAC_deriv001.yaml
+summary/tam_density/q0.25,tam_density,q0.25,46.0,canonical,113,liudahl2021,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/tam_density_PDAC_deriv001.yaml
+summary/tam_density/q0.5,tam_density,q0.5,100.0,canonical,113,liudahl2021,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/tam_density_PDAC_deriv001.yaml
+summary/tam_density/q0.75,tam_density,q0.75,186.0,canonical,113,liudahl2021,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/tam_density_PDAC_deriv001.yaml
+summary/th0_density_baseline/q0.25,th0_density_baseline,q0.25,34.0,canonical,113,liudahl2021,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/th0_density_baseline_PDAC_deriv001.yaml
+summary/th0_density_baseline/q0.5,th0_density_baseline,q0.5,77.0,canonical,113,liudahl2021,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/th0_density_baseline_PDAC_deriv001.yaml
+summary/th0_density_baseline/q0.75,th0_density_baseline,q0.75,134.0,canonical,113,liudahl2021,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/th0_density_baseline_PDAC_deriv001.yaml
+summary/th_exhausted_fraction/mean,th_exhausted_fraction,mean,0.75,canonical,11,shibuya2014,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/th_exhausted_fraction_PDAC_deriv001.yaml
+summary/th_exhausted_fraction/se,th_exhausted_fraction,se,0.05,canonical,11,shibuya2014,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/th_exhausted_fraction_PDAC_deriv001.yaml
+summary/treg_density_baseline/q0.25,treg_density_baseline,q0.25,5.0,canonical,113,liudahl2021,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/treg_density_baseline_PDAC_deriv001.yaml
+summary/treg_density_baseline/q0.5,treg_density_baseline,q0.5,14.0,canonical,113,liudahl2021,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/treg_density_baseline_PDAC_deriv001.yaml
+summary/treg_density_baseline/q0.75,treg_density_baseline,q0.75,26.0,canonical,113,liudahl2021,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/treg_density_baseline_PDAC_deriv001.yaml
+summary/treg_fraction_cd4_pearce2023/q0.25,treg_fraction_cd4_pearce2023,q0.25,0.101,canonical,10,pearce2023_cytof,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/treg_fraction_cd4_pearce2023.yaml
+summary/treg_fraction_cd4_pearce2023/q0.5,treg_fraction_cd4_pearce2023,q0.5,0.166,canonical,10,pearce2023_cytof,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/treg_fraction_cd4_pearce2023.yaml
+summary/treg_fraction_cd4_pearce2023/q0.75,treg_fraction_cd4_pearce2023,q0.75,0.198,canonical,10,pearce2023_cytof,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/treg_fraction_cd4_pearce2023.yaml
+summary/treg_pct_nonLA_gvax_d21/q0.25,treg_pct_nonLA_gvax_d21,q0.25,0.0034,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/treg_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/treg_pct_nonLA_gvax_d21/q0.5,treg_pct_nonLA_gvax_d21,q0.5,0.0059,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/treg_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/treg_pct_nonLA_gvax_d21/q0.75,treg_pct_nonLA_gvax_d21,q0.75,0.0114,canonical,9,li2022_arm_a,gvax_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_neoadjuvant/treg_pct_nonLA_gvax_d21_PDAC_deriv001.yaml
+summary/treg_pct_nonLA_gvax_nivo_d21/q0.25,treg_pct_nonLA_gvax_nivo_d21,q0.25,0.0059,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/treg_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/treg_pct_nonLA_gvax_nivo_d21/q0.5,treg_pct_nonLA_gvax_nivo_d21,q0.5,0.01555,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/treg_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/treg_pct_nonLA_gvax_nivo_d21/q0.75,treg_pct_nonLA_gvax_nivo_d21,q0.75,0.021125,canonical,10,li2022_arm_b,gvax_nivo_neoadjuvant_zheng2022,,,21.0 day,,pdac-paper/corpus/gvax_nivo_neoadjuvant/treg_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml
+summary/tumor_diameter_growth/mean,tumor_diameter_growth,mean,4.2,canonical,100,ahn2017_tvdt,clinical_progression,,,pre-day-90 interval,,pdac-paper/corpus/clinical_progression/tumor_doubling_time_PDAC_deriv001.yaml
+summary/tumor_diameter_growth/sd,tumor_diameter_growth,sd,3.8,canonical,100,ahn2017_tvdt,clinical_progression,,,pre-day-90 interval,,pdac-paper/corpus/clinical_progression/tumor_doubling_time_PDAC_deriv001.yaml
+summary/vegf_tissue_concentration/mean,vegf_tissue_concentration,mean,252.0,canonical,36,delitto2015_milieu,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/vegf_tissue_concentration_PDAC_deriv001.yaml
+summary/vegf_tissue_concentration/se,vegf_tissue_concentration,se,59.0,canonical,36,delitto2015_milieu,baseline_no_treatment,,,0.0 day,,pdac-paper/corpus/baseline_no_treatment/vegf_tissue_concentration_PDAC_deriv001.yaml
+imc/P1-R1/alpha_cells,imc_alpha_cells,count,269,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/artifact,imc_artifact,count,92,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/b_cells,imc_b_cells,count,48,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/beta_cells,imc_beta_cells,count,309,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/cd11b_granulocytes,imc_cd11b_granulocytes,count,956,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/cd4_t_cells,imc_cd4_t_cells,count,307,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,117,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/cd68_macrophages,imc_cd68_macrophages,count,793,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/cd8_t_cells,imc_cd8_t_cells,count,184,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/delta_cells,imc_delta_cells,count,123,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,384,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/proliferating_macrophages,imc_proliferating_macrophages,count,115,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,183,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/stromal_ecm_1,imc_stromal_ecm_1,count,1568,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/stromal_ecm_2,imc_stromal_ecm_2,count,283,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R1/tumor_ductal_cells,imc_tumor_ductal_cells,count,576,collected,1,vascular_imc,,P1,P1-R1,resection,6307,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/alpha_cells,imc_alpha_cells,count,2,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/artifact,imc_artifact,count,33,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/b_cells,imc_b_cells,count,16,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/beta_cells,imc_beta_cells,count,6,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/cd11b_granulocytes,imc_cd11b_granulocytes,count,507,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/cd4_t_cells,imc_cd4_t_cells,count,111,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,24,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/cd68_macrophages,imc_cd68_macrophages,count,385,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/cd8_t_cells,imc_cd8_t_cells,count,89,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/delta_cells,imc_delta_cells,count,35,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,109,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/proliferating_macrophages,imc_proliferating_macrophages,count,27,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,59,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/stromal_ecm_1,imc_stromal_ecm_1,count,583,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/stromal_ecm_2,imc_stromal_ecm_2,count,206,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R2/tumor_ductal_cells,imc_tumor_ductal_cells,count,254,collected,1,vascular_imc,,P1,P1-R2,resection,2446,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/alpha_cells,imc_alpha_cells,count,4,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/artifact,imc_artifact,count,83,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/b_cells,imc_b_cells,count,61,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/beta_cells,imc_beta_cells,count,16,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/cd11b_granulocytes,imc_cd11b_granulocytes,count,348,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/cd4_t_cells,imc_cd4_t_cells,count,611,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,69,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/cd68_macrophages,imc_cd68_macrophages,count,984,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/cd8_t_cells,imc_cd8_t_cells,count,830,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/delta_cells,imc_delta_cells,count,60,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,286,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/proliferating_macrophages,imc_proliferating_macrophages,count,93,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,51,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/stromal_ecm_1,imc_stromal_ecm_1,count,684,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/stromal_ecm_2,imc_stromal_ecm_2,count,534,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P1-R3/tumor_ductal_cells,imc_tumor_ductal_cells,count,616,collected,1,vascular_imc,,P1,P1-R3,resection,5330,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/alpha_cells,imc_alpha_cells,count,59,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/artifact,imc_artifact,count,24,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/b_cells,imc_b_cells,count,72,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/beta_cells,imc_beta_cells,count,81,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/cd11b_granulocytes,imc_cd11b_granulocytes,count,20,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/cd4_t_cells,imc_cd4_t_cells,count,650,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,33,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/cd68_macrophages,imc_cd68_macrophages,count,565,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/cd8_t_cells,imc_cd8_t_cells,count,349,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/delta_cells,imc_delta_cells,count,36,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,159,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/proliferating_macrophages,imc_proliferating_macrophages,count,89,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,158,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/stromal_ecm_1,imc_stromal_ecm_1,count,674,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/stromal_ecm_2,imc_stromal_ecm_2,count,198,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R1/tumor_ductal_cells,imc_tumor_ductal_cells,count,720,collected,1,vascular_imc,,P2,P2-R1,resection,3887,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/alpha_cells,imc_alpha_cells,count,23,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/artifact,imc_artifact,count,90,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/b_cells,imc_b_cells,count,6,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/beta_cells,imc_beta_cells,count,24,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/cd11b_granulocytes,imc_cd11b_granulocytes,count,1,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/cd4_t_cells,imc_cd4_t_cells,count,96,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,12,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/cd68_macrophages,imc_cd68_macrophages,count,260,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/cd8_t_cells,imc_cd8_t_cells,count,55,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/delta_cells,imc_delta_cells,count,54,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,125,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/proliferating_macrophages,imc_proliferating_macrophages,count,16,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,273,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/stromal_ecm_1,imc_stromal_ecm_1,count,478,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/stromal_ecm_2,imc_stromal_ecm_2,count,106,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R2/tumor_ductal_cells,imc_tumor_ductal_cells,count,1365,collected,1,vascular_imc,,P2,P2-R2,resection,2984,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/alpha_cells,imc_alpha_cells,count,5,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/artifact,imc_artifact,count,30,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/b_cells,imc_b_cells,count,12,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/beta_cells,imc_beta_cells,count,9,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/cd11b_granulocytes,imc_cd11b_granulocytes,count,21,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/cd4_t_cells,imc_cd4_t_cells,count,330,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,24,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/cd68_macrophages,imc_cd68_macrophages,count,322,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/cd8_t_cells,imc_cd8_t_cells,count,142,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/delta_cells,imc_delta_cells,count,38,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,82,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/proliferating_macrophages,imc_proliferating_macrophages,count,26,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,31,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/stromal_ecm_1,imc_stromal_ecm_1,count,372,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/stromal_ecm_2,imc_stromal_ecm_2,count,168,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R3/tumor_ductal_cells,imc_tumor_ductal_cells,count,109,collected,1,vascular_imc,,P2,P2-R3,resection,1721,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/alpha_cells,imc_alpha_cells,count,0,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/artifact,imc_artifact,count,53,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/b_cells,imc_b_cells,count,9,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/beta_cells,imc_beta_cells,count,1,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/cd11b_granulocytes,imc_cd11b_granulocytes,count,6,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/cd4_t_cells,imc_cd4_t_cells,count,224,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,14,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/cd68_macrophages,imc_cd68_macrophages,count,416,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/cd8_t_cells,imc_cd8_t_cells,count,76,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/delta_cells,imc_delta_cells,count,42,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,72,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/proliferating_macrophages,imc_proliferating_macrophages,count,14,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,120,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/stromal_ecm_1,imc_stromal_ecm_1,count,343,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/stromal_ecm_2,imc_stromal_ecm_2,count,150,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P2-R4/tumor_ductal_cells,imc_tumor_ductal_cells,count,599,collected,1,vascular_imc,,P2,P2-R4,resection,2139,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/alpha_cells,imc_alpha_cells,count,92,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/artifact,imc_artifact,count,39,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/b_cells,imc_b_cells,count,13,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/beta_cells,imc_beta_cells,count,71,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/cd11b_granulocytes,imc_cd11b_granulocytes,count,23,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/cd4_t_cells,imc_cd4_t_cells,count,295,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,46,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/cd68_macrophages,imc_cd68_macrophages,count,463,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/cd8_t_cells,imc_cd8_t_cells,count,210,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/delta_cells,imc_delta_cells,count,65,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,140,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/proliferating_macrophages,imc_proliferating_macrophages,count,91,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,386,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/stromal_ecm_1,imc_stromal_ecm_1,count,675,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/stromal_ecm_2,imc_stromal_ecm_2,count,160,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R1/tumor_ductal_cells,imc_tumor_ductal_cells,count,1086,collected,1,vascular_imc,,P3,P3-R1,resection,3855,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/alpha_cells,imc_alpha_cells,count,433,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/artifact,imc_artifact,count,36,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/b_cells,imc_b_cells,count,29,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/beta_cells,imc_beta_cells,count,337,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/cd11b_granulocytes,imc_cd11b_granulocytes,count,35,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/cd4_t_cells,imc_cd4_t_cells,count,361,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,76,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/cd68_macrophages,imc_cd68_macrophages,count,673,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/cd8_t_cells,imc_cd8_t_cells,count,301,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/delta_cells,imc_delta_cells,count,110,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,330,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/proliferating_macrophages,imc_proliferating_macrophages,count,88,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,66,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/stromal_ecm_1,imc_stromal_ecm_1,count,932,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/stromal_ecm_2,imc_stromal_ecm_2,count,269,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R2/tumor_ductal_cells,imc_tumor_ductal_cells,count,173,collected,1,vascular_imc,,P3,P3-R2,resection,4249,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/alpha_cells,imc_alpha_cells,count,11,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/artifact,imc_artifact,count,16,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/b_cells,imc_b_cells,count,16,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/beta_cells,imc_beta_cells,count,9,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/cd11b_granulocytes,imc_cd11b_granulocytes,count,10,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/cd4_t_cells,imc_cd4_t_cells,count,117,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,14,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/cd68_macrophages,imc_cd68_macrophages,count,147,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/cd8_t_cells,imc_cd8_t_cells,count,117,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/delta_cells,imc_delta_cells,count,17,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,105,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/proliferating_macrophages,imc_proliferating_macrophages,count,26,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,10,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/stromal_ecm_1,imc_stromal_ecm_1,count,263,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/stromal_ecm_2,imc_stromal_ecm_2,count,83,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R3/tumor_ductal_cells,imc_tumor_ductal_cells,count,57,collected,1,vascular_imc,,P3,P3-R3,resection,1018,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/alpha_cells,imc_alpha_cells,count,189,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/artifact,imc_artifact,count,44,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/b_cells,imc_b_cells,count,26,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/beta_cells,imc_beta_cells,count,98,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/cd11b_granulocytes,imc_cd11b_granulocytes,count,38,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/cd4_t_cells,imc_cd4_t_cells,count,344,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,79,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/cd68_macrophages,imc_cd68_macrophages,count,639,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/cd8_t_cells,imc_cd8_t_cells,count,238,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/delta_cells,imc_delta_cells,count,81,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,430,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/proliferating_macrophages,imc_proliferating_macrophages,count,99,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,858,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/stromal_ecm_1,imc_stromal_ecm_1,count,853,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/stromal_ecm_2,imc_stromal_ecm_2,count,218,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P3-R4/tumor_ductal_cells,imc_tumor_ductal_cells,count,1242,collected,1,vascular_imc,,P3,P3-R4,resection,5476,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/alpha_cells,imc_alpha_cells,count,9,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/artifact,imc_artifact,count,36,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/b_cells,imc_b_cells,count,709,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/beta_cells,imc_beta_cells,count,13,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/cd11b_granulocytes,imc_cd11b_granulocytes,count,76,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/cd4_t_cells,imc_cd4_t_cells,count,1406,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,196,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/cd68_macrophages,imc_cd68_macrophages,count,771,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/cd8_t_cells,imc_cd8_t_cells,count,1264,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/delta_cells,imc_delta_cells,count,69,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,711,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/proliferating_macrophages,imc_proliferating_macrophages,count,185,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,290,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/stromal_ecm_1,imc_stromal_ecm_1,count,1227,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/stromal_ecm_2,imc_stromal_ecm_2,count,173,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R1/tumor_ductal_cells,imc_tumor_ductal_cells,count,1590,collected,1,vascular_imc,,P4,P4-R1,resection,8725,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/alpha_cells,imc_alpha_cells,count,9,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/artifact,imc_artifact,count,139,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/b_cells,imc_b_cells,count,41,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/beta_cells,imc_beta_cells,count,37,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/cd11b_granulocytes,imc_cd11b_granulocytes,count,451,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/cd4_t_cells,imc_cd4_t_cells,count,196,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,65,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/cd68_macrophages,imc_cd68_macrophages,count,873,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/cd8_t_cells,imc_cd8_t_cells,count,307,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/delta_cells,imc_delta_cells,count,72,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,475,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/proliferating_macrophages,imc_proliferating_macrophages,count,206,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,211,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/stromal_ecm_1,imc_stromal_ecm_1,count,1157,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/stromal_ecm_2,imc_stromal_ecm_2,count,396,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R2/tumor_ductal_cells,imc_tumor_ductal_cells,count,2079,collected,1,vascular_imc,,P4,P4-R2,resection,6714,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/alpha_cells,imc_alpha_cells,count,11,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/artifact,imc_artifact,count,59,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/b_cells,imc_b_cells,count,18,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/beta_cells,imc_beta_cells,count,12,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/cd11b_granulocytes,imc_cd11b_granulocytes,count,127,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/cd4_t_cells,imc_cd4_t_cells,count,50,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,64,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/cd68_macrophages,imc_cd68_macrophages,count,395,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/cd8_t_cells,imc_cd8_t_cells,count,71,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/delta_cells,imc_delta_cells,count,49,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,243,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/proliferating_macrophages,imc_proliferating_macrophages,count,86,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,105,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/stromal_ecm_1,imc_stromal_ecm_1,count,1125,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/stromal_ecm_2,imc_stromal_ecm_2,count,496,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P4-R3/tumor_ductal_cells,imc_tumor_ductal_cells,count,628,collected,1,vascular_imc,,P4,P4-R3,resection,3539,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/alpha_cells,imc_alpha_cells,count,3,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/artifact,imc_artifact,count,23,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/b_cells,imc_b_cells,count,29,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/beta_cells,imc_beta_cells,count,4,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/cd11b_granulocytes,imc_cd11b_granulocytes,count,323,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/cd4_t_cells,imc_cd4_t_cells,count,260,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,37,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/cd68_macrophages,imc_cd68_macrophages,count,420,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/cd8_t_cells,imc_cd8_t_cells,count,112,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/delta_cells,imc_delta_cells,count,14,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,152,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/proliferating_macrophages,imc_proliferating_macrophages,count,44,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,34,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/stromal_ecm_1,imc_stromal_ecm_1,count,317,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/stromal_ecm_2,imc_stromal_ecm_2,count,378,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R1/tumor_ductal_cells,imc_tumor_ductal_cells,count,207,collected,1,vascular_imc,,P5,P5-R1,resection,2357,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/alpha_cells,imc_alpha_cells,count,11,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/artifact,imc_artifact,count,86,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/b_cells,imc_b_cells,count,32,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/beta_cells,imc_beta_cells,count,27,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/cd11b_granulocytes,imc_cd11b_granulocytes,count,1053,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/cd4_t_cells,imc_cd4_t_cells,count,95,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,46,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/cd68_macrophages,imc_cd68_macrophages,count,345,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/cd8_t_cells,imc_cd8_t_cells,count,57,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/delta_cells,imc_delta_cells,count,64,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,152,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/proliferating_macrophages,imc_proliferating_macrophages,count,49,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,500,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/stromal_ecm_1,imc_stromal_ecm_1,count,801,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/stromal_ecm_2,imc_stromal_ecm_2,count,227,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R2/tumor_ductal_cells,imc_tumor_ductal_cells,count,1507,collected,1,vascular_imc,,P5,P5-R2,resection,5052,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/alpha_cells,imc_alpha_cells,count,12,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/artifact,imc_artifact,count,62,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/b_cells,imc_b_cells,count,14,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/beta_cells,imc_beta_cells,count,16,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/cd11b_granulocytes,imc_cd11b_granulocytes,count,458,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/cd4_t_cells,imc_cd4_t_cells,count,51,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,39,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/cd68_macrophages,imc_cd68_macrophages,count,491,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/cd8_t_cells,imc_cd8_t_cells,count,38,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/delta_cells,imc_delta_cells,count,48,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,122,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/proliferating_macrophages,imc_proliferating_macrophages,count,40,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,510,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/stromal_ecm_1,imc_stromal_ecm_1,count,626,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/stromal_ecm_2,imc_stromal_ecm_2,count,161,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R3/tumor_ductal_cells,imc_tumor_ductal_cells,count,787,collected,1,vascular_imc,,P5,P5-R3,resection,3475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/alpha_cells,imc_alpha_cells,count,0,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/artifact,imc_artifact,count,19,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/b_cells,imc_b_cells,count,15,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/beta_cells,imc_beta_cells,count,0,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/cd11b_granulocytes,imc_cd11b_granulocytes,count,373,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/cd4_t_cells,imc_cd4_t_cells,count,109,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,37,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/cd68_macrophages,imc_cd68_macrophages,count,448,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/cd8_t_cells,imc_cd8_t_cells,count,50,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/delta_cells,imc_delta_cells,count,14,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,139,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/proliferating_macrophages,imc_proliferating_macrophages,count,37,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,210,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/stromal_ecm_1,imc_stromal_ecm_1,count,353,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/stromal_ecm_2,imc_stromal_ecm_2,count,193,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P5-R4/tumor_ductal_cells,imc_tumor_ductal_cells,count,190,collected,1,vascular_imc,,P5,P5-R4,resection,2187,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/alpha_cells,imc_alpha_cells,count,26,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/artifact,imc_artifact,count,12,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/b_cells,imc_b_cells,count,19,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/beta_cells,imc_beta_cells,count,18,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/cd11b_granulocytes,imc_cd11b_granulocytes,count,22,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/cd4_t_cells,imc_cd4_t_cells,count,195,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,25,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/cd68_macrophages,imc_cd68_macrophages,count,311,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/cd8_t_cells,imc_cd8_t_cells,count,167,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/delta_cells,imc_delta_cells,count,21,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,104,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/proliferating_macrophages,imc_proliferating_macrophages,count,38,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,79,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/stromal_ecm_1,imc_stromal_ecm_1,count,330,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/stromal_ecm_2,imc_stromal_ecm_2,count,47,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R1/tumor_ductal_cells,imc_tumor_ductal_cells,count,136,collected,1,vascular_imc,,P6,P6-R1,resection,1550,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/alpha_cells,imc_alpha_cells,count,1,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/artifact,imc_artifact,count,42,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/b_cells,imc_b_cells,count,14,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/beta_cells,imc_beta_cells,count,6,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/cd11b_granulocytes,imc_cd11b_granulocytes,count,41,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/cd4_t_cells,imc_cd4_t_cells,count,73,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,12,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/cd68_macrophages,imc_cd68_macrophages,count,360,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/cd8_t_cells,imc_cd8_t_cells,count,80,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/delta_cells,imc_delta_cells,count,32,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,97,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/proliferating_macrophages,imc_proliferating_macrophages,count,28,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,160,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/stromal_ecm_1,imc_stromal_ecm_1,count,493,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/stromal_ecm_2,imc_stromal_ecm_2,count,392,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R2/tumor_ductal_cells,imc_tumor_ductal_cells,count,644,collected,1,vascular_imc,,P6,P6-R2,resection,2475,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/alpha_cells,imc_alpha_cells,count,98,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/artifact,imc_artifact,count,75,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/b_cells,imc_b_cells,count,51,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/beta_cells,imc_beta_cells,count,129,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/cd11b_granulocytes,imc_cd11b_granulocytes,count,54,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/cd4_t_cells,imc_cd4_t_cells,count,241,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,67,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/cd68_macrophages,imc_cd68_macrophages,count,819,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/cd8_t_cells,imc_cd8_t_cells,count,261,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/delta_cells,imc_delta_cells,count,131,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,217,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/proliferating_macrophages,imc_proliferating_macrophages,count,72,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,666,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/stromal_ecm_1,imc_stromal_ecm_1,count,1339,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/stromal_ecm_2,imc_stromal_ecm_2,count,496,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R3/tumor_ductal_cells,imc_tumor_ductal_cells,count,1495,collected,1,vascular_imc,,P6,P6-R3,resection,6211,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/alpha_cells,imc_alpha_cells,count,196,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/artifact,imc_artifact,count,16,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/b_cells,imc_b_cells,count,21,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/beta_cells,imc_beta_cells,count,170,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/cd11b_granulocytes,imc_cd11b_granulocytes,count,54,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/cd4_t_cells,imc_cd4_t_cells,count,223,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,80,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/cd68_macrophages,imc_cd68_macrophages,count,674,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/cd8_t_cells,imc_cd8_t_cells,count,171,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/delta_cells,imc_delta_cells,count,52,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,290,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/proliferating_macrophages,imc_proliferating_macrophages,count,59,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,41,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/stromal_ecm_1,imc_stromal_ecm_1,count,695,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/stromal_ecm_2,imc_stromal_ecm_2,count,224,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P6-R4/tumor_ductal_cells,imc_tumor_ductal_cells,count,145,collected,1,vascular_imc,,P6,P6-R4,resection,3111,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/alpha_cells,imc_alpha_cells,count,10,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/artifact,imc_artifact,count,116,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/b_cells,imc_b_cells,count,30,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/beta_cells,imc_beta_cells,count,10,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/cd11b_granulocytes,imc_cd11b_granulocytes,count,834,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/cd4_t_cells,imc_cd4_t_cells,count,380,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,90,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/cd68_macrophages,imc_cd68_macrophages,count,1177,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/cd8_t_cells,imc_cd8_t_cells,count,298,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/delta_cells,imc_delta_cells,count,87,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,462,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/proliferating_macrophages,imc_proliferating_macrophages,count,106,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,206,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/stromal_ecm_1,imc_stromal_ecm_1,count,1394,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/stromal_ecm_2,imc_stromal_ecm_2,count,471,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R1/tumor_ductal_cells,imc_tumor_ductal_cells,count,919,collected,1,vascular_imc,,P7,P7-R1,resection,6590,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/alpha_cells,imc_alpha_cells,count,69,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/artifact,imc_artifact,count,83,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/b_cells,imc_b_cells,count,37,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/beta_cells,imc_beta_cells,count,22,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/cd11b_granulocytes,imc_cd11b_granulocytes,count,482,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/cd4_t_cells,imc_cd4_t_cells,count,240,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,84,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/cd68_macrophages,imc_cd68_macrophages,count,1132,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/cd8_t_cells,imc_cd8_t_cells,count,167,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/delta_cells,imc_delta_cells,count,68,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,366,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/proliferating_macrophages,imc_proliferating_macrophages,count,61,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,353,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/stromal_ecm_1,imc_stromal_ecm_1,count,1349,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/stromal_ecm_2,imc_stromal_ecm_2,count,309,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R2/tumor_ductal_cells,imc_tumor_ductal_cells,count,725,collected,1,vascular_imc,,P7,P7-R2,resection,5547,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/alpha_cells,imc_alpha_cells,count,3,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/artifact,imc_artifact,count,36,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/b_cells,imc_b_cells,count,32,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/beta_cells,imc_beta_cells,count,5,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/cd11b_granulocytes,imc_cd11b_granulocytes,count,393,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/cd4_t_cells,imc_cd4_t_cells,count,180,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,24,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/cd68_macrophages,imc_cd68_macrophages,count,689,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/cd8_t_cells,imc_cd8_t_cells,count,117,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/delta_cells,imc_delta_cells,count,55,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,153,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/proliferating_macrophages,imc_proliferating_macrophages,count,106,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,128,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/stromal_ecm_1,imc_stromal_ecm_1,count,732,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/stromal_ecm_2,imc_stromal_ecm_2,count,506,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R3/tumor_ductal_cells,imc_tumor_ductal_cells,count,313,collected,1,vascular_imc,,P7,P7-R3,resection,3472,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/alpha_cells,imc_alpha_cells,count,13,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/artifact,imc_artifact,count,88,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/b_cells,imc_b_cells,count,14,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/beta_cells,imc_beta_cells,count,14,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/cd11b_granulocytes,imc_cd11b_granulocytes,count,120,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/cd4_t_cells,imc_cd4_t_cells,count,99,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,56,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/cd68_macrophages,imc_cd68_macrophages,count,407,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/cd8_t_cells,imc_cd8_t_cells,count,39,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/delta_cells,imc_delta_cells,count,98,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,132,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/proliferating_macrophages,imc_proliferating_macrophages,count,31,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,130,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/stromal_ecm_1,imc_stromal_ecm_1,count,1183,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/stromal_ecm_2,imc_stromal_ecm_2,count,237,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P7-R4/tumor_ductal_cells,imc_tumor_ductal_cells,count,884,collected,1,vascular_imc,,P7,P7-R4,resection,3545,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/alpha_cells,imc_alpha_cells,count,16,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/artifact,imc_artifact,count,108,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/b_cells,imc_b_cells,count,83,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/beta_cells,imc_beta_cells,count,28,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/cd11b_granulocytes,imc_cd11b_granulocytes,count,196,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/cd4_t_cells,imc_cd4_t_cells,count,127,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,96,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/cd68_macrophages,imc_cd68_macrophages,count,617,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/cd8_t_cells,imc_cd8_t_cells,count,89,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/delta_cells,imc_delta_cells,count,152,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,237,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/proliferating_macrophages,imc_proliferating_macrophages,count,266,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,471,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/stromal_ecm_1,imc_stromal_ecm_1,count,1246,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/stromal_ecm_2,imc_stromal_ecm_2,count,793,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R1/tumor_ductal_cells,imc_tumor_ductal_cells,count,2339,collected,1,vascular_imc,,P8,P8-R1,resection,6864,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/alpha_cells,imc_alpha_cells,count,5,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/artifact,imc_artifact,count,97,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/b_cells,imc_b_cells,count,932,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/beta_cells,imc_beta_cells,count,5,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/cd11b_granulocytes,imc_cd11b_granulocytes,count,849,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/cd4_t_cells,imc_cd4_t_cells,count,1235,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,55,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/cd68_macrophages,imc_cd68_macrophages,count,1918,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/cd8_t_cells,imc_cd8_t_cells,count,682,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/delta_cells,imc_delta_cells,count,83,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,581,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/proliferating_macrophages,imc_proliferating_macrophages,count,250,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,1143,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/stromal_ecm_1,imc_stromal_ecm_1,count,627,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/stromal_ecm_2,imc_stromal_ecm_2,count,541,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R2/tumor_ductal_cells,imc_tumor_ductal_cells,count,1846,collected,1,vascular_imc,,P8,P8-R2,resection,10849,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/alpha_cells,imc_alpha_cells,count,5,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/artifact,imc_artifact,count,59,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/b_cells,imc_b_cells,count,317,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/beta_cells,imc_beta_cells,count,7,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/cd11b_granulocytes,imc_cd11b_granulocytes,count,648,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/cd4_t_cells,imc_cd4_t_cells,count,497,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,23,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/cd68_macrophages,imc_cd68_macrophages,count,882,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/cd8_t_cells,imc_cd8_t_cells,count,347,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/delta_cells,imc_delta_cells,count,135,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,436,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/proliferating_macrophages,imc_proliferating_macrophages,count,135,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,1951,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/stromal_ecm_1,imc_stromal_ecm_1,count,516,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/stromal_ecm_2,imc_stromal_ecm_2,count,501,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R3/tumor_ductal_cells,imc_tumor_ductal_cells,count,3611,collected,1,vascular_imc,,P8,P8-R3,resection,10070,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/alpha_cells,imc_alpha_cells,count,2,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/artifact,imc_artifact,count,77,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/b_cells,imc_b_cells,count,14,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/beta_cells,imc_beta_cells,count,6,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/cd11b_granulocytes,imc_cd11b_granulocytes,count,54,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/cd4_t_cells,imc_cd4_t_cells,count,92,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,18,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/cd68_macrophages,imc_cd68_macrophages,count,399,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/cd8_t_cells,imc_cd8_t_cells,count,82,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/delta_cells,imc_delta_cells,count,37,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,119,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/proliferating_macrophages,imc_proliferating_macrophages,count,48,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,13,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/stromal_ecm_1,imc_stromal_ecm_1,count,413,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/stromal_ecm_2,imc_stromal_ecm_2,count,330,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P8-R4/tumor_ductal_cells,imc_tumor_ductal_cells,count,193,collected,1,vascular_imc,,P8,P8-R4,resection,1897,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/alpha_cells,imc_alpha_cells,count,2,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/artifact,imc_artifact,count,14,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/b_cells,imc_b_cells,count,11,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/beta_cells,imc_beta_cells,count,7,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/cd11b_granulocytes,imc_cd11b_granulocytes,count,82,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/cd4_t_cells,imc_cd4_t_cells,count,163,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,23,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/cd68_macrophages,imc_cd68_macrophages,count,222,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/cd8_t_cells,imc_cd8_t_cells,count,150,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/delta_cells,imc_delta_cells,count,17,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,99,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/proliferating_macrophages,imc_proliferating_macrophages,count,42,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,9,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/stromal_ecm_1,imc_stromal_ecm_1,count,227,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/stromal_ecm_2,imc_stromal_ecm_2,count,155,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R1/tumor_ductal_cells,imc_tumor_ductal_cells,count,162,collected,1,vascular_imc,,P9,P9-R1,resection,1385,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/alpha_cells,imc_alpha_cells,count,19,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/artifact,imc_artifact,count,53,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/b_cells,imc_b_cells,count,15,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/beta_cells,imc_beta_cells,count,15,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/cd11b_granulocytes,imc_cd11b_granulocytes,count,712,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/cd4_t_cells,imc_cd4_t_cells,count,129,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,16,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/cd68_macrophages,imc_cd68_macrophages,count,511,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/cd8_t_cells,imc_cd8_t_cells,count,110,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/delta_cells,imc_delta_cells,count,21,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,112,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/proliferating_macrophages,imc_proliferating_macrophages,count,61,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,19,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/stromal_ecm_1,imc_stromal_ecm_1,count,386,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/stromal_ecm_2,imc_stromal_ecm_2,count,411,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R2/tumor_ductal_cells,imc_tumor_ductal_cells,count,235,collected,1,vascular_imc,,P9,P9-R2,resection,2825,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/alpha_cells,imc_alpha_cells,count,5,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/artifact,imc_artifact,count,48,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/b_cells,imc_b_cells,count,24,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/beta_cells,imc_beta_cells,count,12,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/cd11b_granulocytes,imc_cd11b_granulocytes,count,431,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/cd4_t_cells,imc_cd4_t_cells,count,238,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,41,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/cd68_macrophages,imc_cd68_macrophages,count,970,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/cd8_t_cells,imc_cd8_t_cells,count,111,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/delta_cells,imc_delta_cells,count,32,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,529,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/proliferating_macrophages,imc_proliferating_macrophages,count,221,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,176,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/stromal_ecm_1,imc_stromal_ecm_1,count,812,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/stromal_ecm_2,imc_stromal_ecm_2,count,385,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R3/tumor_ductal_cells,imc_tumor_ductal_cells,count,476,collected,1,vascular_imc,,P9,P9-R3,resection,4511,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/alpha_cells,imc_alpha_cells,count,22,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/artifact,imc_artifact,count,56,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/b_cells,imc_b_cells,count,16,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/beta_cells,imc_beta_cells,count,10,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/cd11b_granulocytes,imc_cd11b_granulocytes,count,234,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/cd4_t_cells,imc_cd4_t_cells,count,44,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/cd68_cd44_macrophages,imc_cd68_cd44_macrophages,count,38,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/cd68_macrophages,imc_cd68_macrophages,count,443,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/cd8_t_cells,imc_cd8_t_cells,count,36,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/delta_cells,imc_delta_cells,count,52,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/endothelial_vascular_cells,imc_endothelial_vascular_cells,count,160,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/proliferating_macrophages,imc_proliferating_macrophages,count,40,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/proliferating_tumor_ductal_cells,imc_proliferating_tumor_ductal_cells,count,38,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/stromal_ecm_1,imc_stromal_ecm_1,count,673,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/stromal_ecm_2,imc_stromal_ecm_2,count,435,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+imc/P9-R4/tumor_ductal_cells,imc_tumor_ductal_cells,count,316,collected,1,vascular_imc,,P9,P9-R4,resection,2613,data/pdac-evidence/extracted/vascular-imc/roi_counts.json
+pending/hwang_malignant,hwang_malignant,fraction,,pending_extraction,,hwang_untreated_snrna,baseline_no_treatment,,,resection,,pdac-paper/inventory/rounds/round1/verification-priority1.md#round1_006
+pending/hwang_caf,hwang_caf,fraction,,pending_extraction,,hwang_untreated_snrna,baseline_no_treatment,,,resection,,pdac-paper/inventory/rounds/round1/verification-priority1.md#round1_006
+pending/hwang_immune,hwang_immune,fraction,,pending_extraction,,hwang_untreated_snrna,baseline_no_treatment,,,resection,,pdac-paper/inventory/rounds/round1/verification-priority1.md#round1_006
+pending/revolution_ca19_9,revolution_ca19_9,measurement,,pending_extraction,,revolution_ab,baseline_no_treatment,,,baseline,,pdac-paper/inventory/rounds/round1/verification-priority1.md#round1_011
+pending/revolution_cea,revolution_cea,measurement,,pending_extraction,,revolution_ab,baseline_no_treatment,,,baseline,,pdac-paper/inventory/rounds/round1/verification-priority1.md#round1_011
+pending/revolution_tumor_burden,revolution_tumor_burden,measurement,,pending_extraction,,revolution_ab,baseline_no_treatment,,,baseline,,pdac-paper/inventory/rounds/round1/verification-priority1.md#round1_011
+pending/revolution_pfs,revolution_pfs,event_time,,pending_extraction,,revolution_ab,,,,follow-up,,pdac-paper/inventory/rounds/round1/verification-priority1.md#round1_011
+pending/revolution_os,revolution_os,event_time,,pending_extraction,,revolution_ab,,,,follow-up,,pdac-paper/inventory/rounds/round1/verification-priority1.md#round1_011
+pending/paricalcitol_cd8,paricalcitol_cd8,density,,pending_extraction,,paricalcitol_vdr_paired,,,,pre/on,,pdac-paper/inventory/rounds/round1/verification-priority1.md#round1_007
+pending/paricalcitol_cd4,paricalcitol_cd4,density,,pending_extraction,,paricalcitol_vdr_paired,,,,pre/on,,pdac-paper/inventory/rounds/round1/verification-priority1.md#round1_007
+pending/paricalcitol_fap_positive,paricalcitol_fap_positive,density,,pending_extraction,,paricalcitol_fibroblast_paired,,,,pre/on,,pdac-paper/inventory/rounds/round1/verification-priority1.md#round1_007
+pending/paricalcitol_alpha_sma_positive,paricalcitol_alpha_sma_positive,density,,pending_extraction,,paricalcitol_fibroblast_paired,,,,pre/on,,pdac-paper/inventory/rounds/round1/verification-priority1.md#round1_007
+pending/genie_ca19_9,genie_ca19_9,measurement,,pending_extraction,,genie_panc_paad_subset,,,,serial,,pdac-paper/inventory/rounds/round1/verification-priority1.md#round1_001
+pending/pantrack_lesion_volume,pantrack_lesion_volume,volume,,pending_extraction,,pantrack,,,,serial,,pdac-paper/inventory/rounds/round1/verification-priority1.md#round1_019

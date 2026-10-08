@@ -1,0 +1,143 @@
+{
+  "source": "https://zenodo.org/records/10246315",
+  "rds_md5": "15ec99bbead85380c395319b32e99098",
+  "metadata_sha256": "f26a0bd9578a273ea2b8428035ccb1a612d85c2b5f7cefc3efb9da1bf2a44056",
+  "donors": 9,
+  "analyzed_rois": 34,
+  "cells": 144976,
+  "categories": [
+    "Alpha Cells",
+    "Artifact",
+    "B Cells",
+    "Beta Cells",
+    "CD11b+ Granulocytes",
+    "CD4+ T Cells",
+    "CD68+ CD44+ Macrophages",
+    "CD68+ Macrophages",
+    "CD8+ T Cells",
+    "Delta Cells",
+    "Endothelial/Vascular Cells",
+    "Proliferating Macrophages",
+    "Proliferating Tumor/Ductal Cells",
+    "Stromal/ECM-1",
+    "Stromal/ECM-2",
+    "Tumor/Ductal Cells"
+  ],
+  "selected_cells": 17166,
+  "excluded_cells": 127810,
+  "roi_counts_by_donor": {
+    "P1": 3,
+    "P2": 4,
+    "P3": 4,
+    "P4": 3,
+    "P5": 4,
+    "P6": 4,
+    "P7": 4,
+    "P8": 4,
+    "P9": 4
+  },
+  "diagnostic_seed": 20260916,
+  "bootstrap_simulations": 1999,
+  "homogeneity_diagnostics": {
+    "P1": {
+      "informative": true,
+      "roi_count": 3,
+      "pearson": 64.02441571409855,
+      "pearson_per_df": 32.012207857049276,
+      "bootstrap_p": 0.0005,
+      "min_expected_count": 96.52908067542214,
+      "cd8_fraction_min": 0.37474541751527496,
+      "cd8_fraction_max": 0.5759888965995836
+    },
+    "P2": {
+      "informative": true,
+      "roi_count": 4,
+      "pearson": 12.04850703716572,
+      "pearson_per_df": 4.016169012388573,
+      "bootstrap_p": 0.006,
+      "min_expected_count": 48.86680541103017,
+      "cd8_fraction_min": 0.25333333333333335,
+      "cd8_fraction_max": 0.36423841059602646
+    },
+    "P3": {
+      "informative": true,
+      "roi_count": 4,
+      "pearson": 7.398829439878481,
+      "pearson_per_df": 2.4662764799594936,
+      "bootstrap_p": 0.0615,
+      "min_expected_count": 102.19062027231467,
+      "cd8_fraction_min": 0.40893470790378006,
+      "cd8_fraction_max": 0.5
+    },
+    "P4": {
+      "informative": true,
+      "roi_count": 3,
+      "pearson": 35.66168828420865,
+      "pearson_per_df": 17.830844142104326,
+      "bootstrap_p": 0.0005,
+      "min_expected_count": 60.31633272616879,
+      "cd8_fraction_min": 0.47340823970037454,
+      "cd8_fraction_max": 0.610337972166998
+    },
+    "P5": {
+      "informative": true,
+      "roi_count": 4,
+      "pearson": 6.699085157578023,
+      "pearson_per_df": 2.233028385859341,
+      "bootstrap_p": 0.0765,
+      "min_expected_count": 29.628238341968913,
+      "cd8_fraction_min": 0.3010752688172043,
+      "cd8_fraction_max": 0.42696629213483145
+    },
+    "P6": {
+      "informative": true,
+      "roi_count": 4,
+      "pearson": 8.166499683207821,
+      "pearson_per_df": 2.722166561069274,
+      "bootstrap_p": 0.0435,
+      "min_expected_count": 73.62650602409639,
+      "cd8_fraction_min": 0.434010152284264,
+      "cd8_fraction_max": 0.5228758169934641
+    },
+    "P7": {
+      "informative": true,
+      "roi_count": 4,
+      "pearson": 12.018656140549567,
+      "pearson_per_df": 4.006218713516522,
+      "bootstrap_p": 0.0095,
+      "min_expected_count": 56.38026315789474,
+      "cd8_fraction_min": 0.2826086956521739,
+      "cd8_fraction_max": 0.43952802359882004
+    },
+    "P8": {
+      "informative": true,
+      "roi_count": 4,
+      "pearson": 15.322730677186978,
+      "pearson_per_df": 5.1075768923956595,
+      "bootstrap_p": 0.0015,
+      "min_expected_count": 66.26467788003808,
+      "cd8_fraction_min": 0.3557642149191445,
+      "cd8_fraction_max": 0.47126436781609193
+    },
+    "P9": {
+      "informative": true,
+      "roi_count": 4,
+      "pearson": 21.252020807571682,
+      "pearson_per_df": 7.084006935857228,
+      "bootstrap_p": 0.001,
+      "min_expected_count": 33.19062181447502,
+      "cd8_fraction_min": 0.31805157593123207,
+      "cd8_fraction_max": 0.4792332268370607
+    }
+  },
+  "bonferroni_threshold": 0.005555555555555556,
+  "donors_rejecting_common_roi_probability": [
+    "P1",
+    "P4",
+    "P8",
+    "P9"
+  ],
+  "treatment_context": "Not present in the inspected cell metadata; untreated status not established.",
+  "eligibility": "Surgically resected specimens with selected ROIs; no fitted enrollment rule.",
+  "model_status": "Observation adapter prepared; mechanistic inference not run."
+}

@@ -1,0 +1,6 @@
+scenario_id,campaign_alias,start_day,stop_day,protocol_file
+baseline_no_treatment,baseline_no_treatment,0,1,qspio-pdac/scenarios/baseline_no_treatment.yaml
+clinical_progression,clinical_progression,0,365,qspio-pdac/scenarios/clinical_progression.yaml
+clinical_progression_longterm,,0,1095,qspio-pdac/scenarios/clinical_progression_longterm.yaml
+gvax_neoadjuvant_zheng2022,gvax_neoadjuvant,0,21,qspio-pdac/scenarios/gvax_neoadjuvant_zheng2022.yaml
+gvax_nivo_neoadjuvant_zheng2022,gvax_nivo_neoadjuvant,0,30,qspio-pdac/scenarios/gvax_nivo_neoadjuvant_zheng2022.yaml

@@ -1,0 +1,13 @@
+{
+  "source_repository": "https://github.com/jeliason/bayes-vpop",
+  "extraction_code_commit": "e18a507",
+  "extraction_script": "examples/vascular_imc.py",
+  "source_url": "https://zenodo.org/records/10246315",
+  "source_rds_md5": "15ec99bbead85380c395319b32e99098",
+  "source_metadata_sha256": "f26a0bd9578a273ea2b8428035ccb1a612d85c2b5f7cefc3efb9da1bf2a44056",
+  "imported_on": "2026-10-07",
+  "files": {
+    "roi_counts.json": "511b17b95393af09a57eef00904ec4d12ee7913ec78d1be947503a7950a155be",
+    "report.json": "5978b66cf8f2bab81ab8c9221ddac69ac84d4d6f32ee7efac4fc1a669de37eb8"
+  }
+}
