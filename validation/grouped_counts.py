@@ -8,7 +8,7 @@ from scipy.special import expit, logsumexp
 from scipy.stats import betabinom, norm
 
 from bayes_vpop.integration import gaussian_base_draws, population_log_likelihood
-from bayes_vpop.observations import grouped_binomial_records, grouped_beta_binomial_patient_log_likelihood
+from bayes_vpop.observations import validate_binomial_counts, grouped_beta_binomial_patient_log_likelihood
 
 
 def stress(config, mode, output):
@@ -23,9 +23,9 @@ def stress(config, mode, output):
     rows, datasets = [], []
 
     @jax.jit
-    def evaluate(records, bank, kappa, z):
+    def evaluate(counts, totals, observed, bank, kappa, z):
         p = jax.nn.sigmoid(.6*z[0]+.6*jnp.exp(.35*z[1])*bank)
-        ll = grouped_beta_binomial_patient_log_likelihood(records, p, kappa)
+        ll = grouped_beta_binomial_patient_log_likelihood(counts, totals, p, kappa, observed=observed)
         return population_log_likelihood(ll), ll
 
     for concentration in settings['concentrations']:
@@ -36,7 +36,7 @@ def stress(config, mode, output):
             totals = np.full((9, 4), total)
             q = rng.beta((p_truth*kappa)[:, None], ((1-p_truth)*kappa)[:, None], size=totals.shape)
             counts = rng.binomial(totals, q)
-            records = grouped_binomial_records(counts, totals, mask)
+            validate_binomial_counts(counts, totals, mask)
             datasets.append(dict(concentration=concentration, totals=totals.tolist(), counts=counts.tolist(),
                                  observed=mask.tolist(), kappa=kappa.tolist()))
             references = []
@@ -66,7 +66,7 @@ def stress(config, mode, output):
                     bank = gaussian_base_draws(size, 1, seed+100+scramble)[:, 0]
                     values, ess = [], []
                     for z in probes:
-                        value, ll = evaluate(records, bank, kappa, z)
+                        value, ll = evaluate(counts, totals, mask, bank, kappa, z)
                         values.append(float(value))
                         ll = np.asarray(ll)
                         ess.append(float(np.exp(2*logsumexp(ll, axis=1)-logsumexp(2*ll, axis=1)).min()))

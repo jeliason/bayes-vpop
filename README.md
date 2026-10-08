@@ -60,17 +60,23 @@ Population SD uses denominator N; bootstrap cohort SD uses n−1.
 The initial IPD building block evaluates joint continuous patient records.
 Rows identify real patients; columns identify measurement types (for example,
 tumor volume and a biomarker). Source IDs, units, and column mappings stay in
-application code. Mark missing entries explicitly with a Boolean mask.
+the evidence tables and application code. Mark missing entries explicitly with a
+Boolean mask. Likelihoods accept arrays directly; validate fixed observations
+once during setup, outside JIT. Validators raise on invalid data, return `None`,
+and do not modify arrays. Likelihoods check static shapes and sanitize masked
+entries during evaluation. They do not repeat data-value validation.
+
+This replaces the previous record constructors and named-tuple wrappers. Pass
+the observation arrays and optional `observed` mask directly to each likelihood.
 
 ```python
-from bayes_vpop.observations import patient_records, gaussian_patient_log_likelihood
+from bayes_vpop.observations import validate_measurements, gaussian_patient_log_likelihood
 
-records = patient_records(
-    [[10., 2.], [12., float("nan")]],
-    observed=[[True, True], [True, False]],
-)
+values = jnp.array([[10., 2.], [12., float("nan")]])
+observed = jnp.array([[True, True], [True, False]])
+validate_measurements(values, observed)
 predictions = jnp.array([[9., 1.5], [11., 2.5], [13., 3.]])  # virtual patients
-loglik = gaussian_patient_log_likelihood(records, predictions, scale=[1., .5])
+loglik = gaussian_patient_log_likelihood(values, predictions, scale=[1., .5], observed=observed)
 # loglik.shape == (2, 3): real patients x virtual patients
 ```
 
@@ -118,11 +124,12 @@ For mutually exclusive, exhaustive tissue categories, use a single count vector
 per independent patient:
 
 ```python
-from bayes_vpop.observations import multinomial_records, multinomial_patient_log_likelihood
+from bayes_vpop.observations import validate_multinomial_counts, multinomial_patient_log_likelihood
 
-records = multinomial_records([[12, 8, 30], [5, 10, 15]])
+counts = jnp.array([[12, 8, 30], [5, 10, 15]])
+validate_multinomial_counts(counts)
 probabilities = jnp.array([[.2, .3, .5], [.4, .2, .4]])  # virtual patients x categories
-conditional = multinomial_patient_log_likelihood(records, probabilities)
+conditional = multinomial_patient_log_likelihood(counts, probabilities)
 total = population_log_likelihood(conditional, weights=None)
 ```
 
@@ -145,16 +152,16 @@ are observed denominators, not the number of independent patients.
 
 ```python
 from bayes_vpop.observations import (
-    grouped_binomial_records, grouped_beta_binomial_patient_log_likelihood,
+    validate_binomial_counts, grouped_beta_binomial_patient_log_likelihood,
 )
 
-records = grouped_binomial_records(
-    counts=[[3, 8, 5], [12, 9, float("nan")]],
-    totals=[[10, 20, 15], [20, 18, float("nan")]],
-    observed=[[True, True, True], [True, True, False]],
-)
+counts = jnp.array([[3, 8, 5], [12, 9, float("nan")]])
+totals = jnp.array([[10, 20, 15], [20, 18, float("nan")]])
+observed = jnp.array([[True, True, True], [True, True, False]])
+validate_binomial_counts(counts, totals, observed)
 p = jnp.array([.2, .5, .8])  # model-predicted mean fractions for three candidates
-conditional = grouped_beta_binomial_patient_log_likelihood(records, p, concentration=20.)
+conditional = grouped_beta_binomial_patient_log_likelihood(
+    counts, totals, p, concentration=20., observed=observed)
 total = population_log_likelihood(conditional)  # conditional.shape == (2, 3)
 ```
 
@@ -181,7 +188,7 @@ if hierarchical:
     kappa = jnp.exp(log_kappa_mean + log_kappa_sd * offsets)
 else:
     kappa = jnp.exp(log_kappa_mean)
-conditional = grouped_beta_binomial_patient_log_likelihood(records, p, kappa)
+conditional = grouped_beta_binomial_patient_log_likelihood(counts, totals, p, kappa, observed=observed)
 ```
 
 Small `log_kappa_sd` shrinks donor concentrations toward a common value. The

@@ -13,7 +13,7 @@ from bayes_vpop import make_model
 from bayes_vpop.integration import (
     marginal_patient_log_likelihood, normalized_log_weights, population_log_likelihood,
 )
-from bayes_vpop.observations import patient_records, gaussian_patient_log_likelihood
+from bayes_vpop.observations import (validate_measurements, gaussian_patient_log_likelihood)
 
 
 class IntegrationTests(unittest.TestCase):
@@ -62,10 +62,11 @@ class IntegrationTests(unittest.TestCase):
     def test_gaussian_marginal_and_gradient_and_model_composition(self):
         # Fixed quadrature bank integrates N(mu, exp(w)^2) against N(theta, .8^2).
         nodes, weights = roots_hermitenorm(64)
-        records = patient_records([[-.5], [.7], [1.2]])
+        values = jnp.asarray([[-.5], [.7], [1.2]])
+        validate_measurements(values)
         def likelihood(mu, w):
             predictions = mu + jnp.exp(w) * jnp.array(nodes[:, None])
-            ll = gaussian_patient_log_likelihood(records, predictions, .8)
+            ll = gaussian_patient_log_likelihood(values, predictions, .8)
             return population_log_likelihood(ll, jnp.array(weights))
         mu, w = jnp.array([.2]), jnp.array([-.3])
         variance = np.exp(-.6) + .8**2

@@ -16,11 +16,11 @@ from numpyro.infer import MCMC, NUTS
 
 from bayes_vpop import make_model
 from bayes_vpop.integration import gaussian_base_draws, population_log_likelihood
-from bayes_vpop.observations import (grouped_binomial_records,
+from bayes_vpop.observations import (validate_binomial_counts,
                                    grouped_beta_binomial_patient_log_likelihood)
 
 
-def make_grouped_model(records, base_draws, mode='shared', *,
+def make_grouped_model(counts, totals, base_draws, mode='shared', *, observed=None,
                        log_kappa_center=np.log(20.), log_kappa_prior_sd=1.,
                        heterogeneity_prior_sd=.5):
     """Example model; replace its population simulator and priors for an application.
@@ -40,7 +40,9 @@ def make_grouped_model(records, base_draws, mode='shared', *,
     base_draws = jnp.asarray(base_draws)
     if base_draws.ndim != 1 or base_draws.size == 0:
         raise ValueError('base_draws must be a nonempty fixed vector')
-    patients = records.counts.shape[0]
+    validate_binomial_counts(counts, totals, observed)
+    counts, totals = jnp.asarray(counts), jnp.asarray(totals)
+    patients = counts.shape[0]
 
     def likelihood(z_mu, z_w):
         log_mean = numpyro.sample('log_kappa_mean', dist.Normal(log_kappa_center, log_kappa_prior_sd))
@@ -52,7 +54,7 @@ def make_grouped_model(records, base_draws, mode='shared', *,
             kappa = numpyro.deterministic('kappa', jnp.exp(log_mean))
         # Toy logistic-normal population, distinct from the ROI variation.
         p = jax.nn.sigmoid(.6*z_mu[0] + .6*jnp.exp(.35*z_w[0])*base_draws)
-        conditional = grouped_beta_binomial_patient_log_likelihood(records, p, kappa)
+        conditional = grouped_beta_binomial_patient_log_likelihood(counts, totals, p, kappa, observed=observed)
         return population_log_likelihood(conditional)
 
     return make_model(likelihood, dimension=1)
@@ -68,7 +70,7 @@ def synthetic_data(seed=42):
     totals = rng.integers(40, 300, size=mask.shape)
     region_p = rng.beta((p*kappa)[:, None], ((1-p)*kappa)[:, None], size=mask.shape)
     counts = rng.binomial(totals, region_p)
-    return grouped_binomial_records(counts, totals, mask), dict(p=p, kappa=kappa)
+    return counts, totals, mask, dict(p=p, kappa=kappa)
 
 
 def main():
@@ -85,16 +87,16 @@ def main():
     if min(args.warmup, args.samples, args.chains) < 1:
         parser.error('warmup, samples and chains must be positive')
     jax.config.update('jax_enable_x64', True)
-    records, truth = synthetic_data(args.seed)
+    counts, totals, observed, truth = synthetic_data(args.seed)
     bank = gaussian_base_draws(args.bank_size, 1, args.seed+1)[:, 0]
     if args.output:
         args.output.mkdir(parents=True, exist_ok=False)
-        np.savez(args.output/'observations.npz', counts=records.counts, totals=records.totals,
-                 observed=records.observed, **truth)
+        np.savez(args.output/'observations.npz', counts=counts, totals=totals,
+                 observed=observed, **truth)
         (args.output/'settings.json').write_text(json.dumps({**vars(args), 'output': str(args.output)}, indent=2)+'\n')
     modes = ['shared', 'hierarchical'] if args.mode == 'both' else [args.mode]
     for index, mode in enumerate(modes):
-        model = make_grouped_model(records, bank, mode,
+        model = make_grouped_model(counts, totals, bank, mode, observed=observed,
                                    heterogeneity_prior_sd=args.heterogeneity_prior_sd)
         sampler = MCMC(NUTS(model, target_accept_prob=.9, max_tree_depth=9),
                        num_warmup=args.warmup, num_samples=args.samples, num_chains=args.chains,

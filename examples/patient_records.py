@@ -10,7 +10,7 @@ from numpyro.infer import AIES, MCMC, init_to_uniform
 
 from bayes_vpop import make_model
 from bayes_vpop.integration import population_log_likelihood
-from bayes_vpop.observations import patient_records, gaussian_patient_log_likelihood
+from bayes_vpop.observations import (validate_measurements, gaussian_patient_log_likelihood)
 
 if __package__:
     from .sampler_checks import check_aies_complementary_update
@@ -20,13 +20,14 @@ else:
 
 def main():
     check_aies_complementary_update()
-    records = patient_records([[.6], [1.], [1.4], [1.8]])
+    values = jnp.asarray([[.6], [1.], [1.4], [1.8]])
+    validate_measurements(values)
     base_draws = jax.random.normal(jax.random.PRNGKey(10), (512, 1))
 
     def likelihood(z_mu, z_w):
         patients = z_mu + jnp.exp(z_w) * base_draws
         predictions = patients  # Identity simulator for this toy example.
-        conditional = gaussian_patient_log_likelihood(records, predictions, scale=.3)
+        conditional = gaussian_patient_log_likelihood(values, predictions, scale=.3)
         # Toy selection on latent state, not on a noisy observed measurement.
         eligible = patients[:, 0] > 0
         return population_log_likelihood(conditional, eligible)

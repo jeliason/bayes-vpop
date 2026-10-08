@@ -1,6 +1,10 @@
-"""Joint patient records with continuous, multinomial, or grouped count data."""
+"""Observation likelihoods over arrays, with setup-time data validation.
 
-from typing import NamedTuple
+Tables retain IDs, observable definitions and provenance. Rows of observation
+arrays identify patients; columns identify measurements, categories or regions.
+Validate fixed data once before JIT/inference. Likelihoods accept arrays directly,
+check static shapes, and mask missing entries before evaluating densities.
+"""
 
 import jax.numpy as jnp
 import numpy as np
@@ -8,22 +12,15 @@ import numpyro.distributions as dist
 from jax.scipy.special import gammaln
 
 
-class PatientRecords(NamedTuple):
-    """Arrays of shape (patients, measurement types); construct with patient_records."""
-
-    values: jnp.ndarray
-    observed: jnp.ndarray
-
-
-def patient_records(values, observed=None):
-    """Validate fixed data outside JIT and return a JAX-compatible record.
+def validate_measurements(values, observed=None):
+    """Validate fixed measurement arrays outside JIT; return None.
 
     Rows identify real patients; columns identify measurement types. The caller
     retains the mapping to source IDs and units. `observed` is an explicit Boolean
     mask of the same shape, defaulting to all True. Missing values may contain
-    NaNs, but observed values must be finite. Masked entries are stored as harmless
-    placeholders and never contribute to the likelihood. Missingness is assumed
-    ignorable for this observation model.
+    NaNs, but observed values must be finite. Likelihoods sanitize masked entries
+    without modifying the input arrays. Missingness is assumed ignorable for
+    this observation model.
     """
     values = np.asarray(values, dtype=float)
     if values.ndim != 2 or 0 in values.shape:
@@ -33,14 +30,13 @@ def patient_records(values, observed=None):
         raise ValueError("observed must be a Boolean mask with the same shape as values")
     if not np.all(np.isfinite(values[observed])):
         raise ValueError("observed values must be finite")
-    return PatientRecords(
-        jnp.asarray(np.where(observed, values, 0.0)), jnp.asarray(observed)
-    )
 
 
-def gaussian_patient_log_likelihood(records, predictions, scale):
+def gaussian_patient_log_likelihood(values, predictions, scale, observed=None):
     """Return (real patients, virtual patients) conditional log-likelihoods.
 
+    Values have shape (P, K), with an optional Boolean mask of the same shape.
+    Call validate_measurements once on fixed data before inference.
     Predictions have shape (virtual patients, measurement types), or
     (real patients, virtual patients, measurement types) for patient-specific
     covariates/settings. Scale is the observation-error standard deviation,
@@ -54,7 +50,11 @@ def gaussian_patient_log_likelihood(records, predictions, scale):
     patient/candidate pair. Scales may be supplied by a caller's inference model;
     this function neither estimates them nor assigns priors.
     """
-    values, observed = records
+    values = jnp.asarray(values)
+    if values.ndim != 2 or 0 in values.shape:
+        raise ValueError('values must have nonempty shape (P, K)')
+    observed = _observation_mask(observed, values.shape)
+    values = jnp.where(observed, values, 0.)
     predictions = jnp.asarray(predictions)
     if predictions.ndim == 2:
         predictions = predictions[None, :, :]
@@ -73,15 +73,8 @@ def gaussian_patient_log_likelihood(records, predictions, scale):
     return jnp.sum(jnp.where(mask, log_prob, 0.0), axis=-1)
 
 
-class MultinomialRecords(NamedTuple):
-    """One exhaustive category-count vector per independent real patient."""
-
-    counts: jnp.ndarray
-    observed: jnp.ndarray
-
-
-def multinomial_records(counts, observed=None):
-    """Validate counts (P, K) and an optional whole-record Boolean mask (P,).
+def validate_multinomial_counts(counts, observed=None):
+    """Validate counts (P, K) and a whole-patient mask (P,); return None.
 
     Categories must be mutually exclusive and exhaustive; their sum is the
     measured denominator. Different patients may have different denominators.
@@ -99,19 +92,24 @@ def multinomial_records(counts, observed=None):
     values = counts[observed]
     if not np.all(np.isfinite(values) & (values >= 0) & (values == np.floor(values))):
         raise ValueError('observed counts must be finite nonnegative integers')
-    return MultinomialRecords(jnp.asarray(np.where(observed[:, None], counts, 0)), jnp.asarray(observed))
 
 
-def multinomial_patient_log_likelihood(records, probabilities):
+def multinomial_patient_log_likelihood(counts, probabilities, observed=None):
     """Return conditional log-likelihoods (P, V) for complete count vectors.
 
+    Counts have shape (P, K); observed is an optional whole-patient mask (P,).
+    Call validate_multinomial_counts once on fixed data before inference.
     Probabilities have shape (V, K) or (P, V, K), sum to one, and may contain
     exact zeros. Invalid candidate probability vectors yield -inf. Whole missing
     records contribute zero. Use the existing population integration functions
     afterwards; add other conditional measurements for the same patient before
     integration when conditional independence is justified.
     """
-    counts, observed = records
+    counts = jnp.asarray(counts)
+    if counts.ndim != 2 or counts.shape[0] == 0 or counts.shape[1] < 2:
+        raise ValueError('counts must have shape (P, K) with P > 0 and K >= 2')
+    observed = _observation_mask(observed, (counts.shape[0],))
+    counts = jnp.where(observed[:, None], counts, 0.)
     probabilities = jnp.asarray(probabilities)
     if probabilities.ndim == 2:
         probabilities = probabilities[None, :, :]
@@ -129,16 +127,8 @@ def multinomial_patient_log_likelihood(records, probabilities):
     return jnp.where(observed[:, None], jnp.where(valid & possible, result, -jnp.inf), 0.)
 
 
-class GroupedBinomialRecords(NamedTuple):
-    """Counts and denominators (patients, regions), with a matching mask."""
-
-    counts: jnp.ndarray
-    totals: jnp.ndarray
-    observed: jnp.ndarray
-
-
-def grouped_binomial_records(counts, totals, observed=None):
-    """Validate fixed grouped binary counts outside JIT.
+def validate_binomial_counts(counts, totals, observed=None):
+    """Validate fixed grouped binary counts outside JIT; return None.
 
     Rows are independent real patients; columns are regions/repeated groups
     within each patient. Both counts and totals have shape (P, R). Different
@@ -159,14 +149,13 @@ def grouped_binomial_records(counts, totals, observed=None):
              & (y == np.floor(y)) & (n == np.floor(n)))
     if not np.all(valid):
         raise ValueError('observed counts/totals must be finite integers with 0 <= count <= total')
-    return GroupedBinomialRecords(jnp.asarray(np.where(observed, counts, 0.)),
-                                  jnp.asarray(np.where(observed, totals, 0.)),
-                                  jnp.asarray(observed))
 
 
-def grouped_beta_binomial_patient_log_likelihood(records, probabilities, concentration):
+def grouped_beta_binomial_patient_log_likelihood(counts, totals, probabilities, concentration, observed=None):
     """Return grouped conditional log-likelihoods (real patients, candidates).
 
+    Counts and totals have shape (P, R), with an optional matching Boolean mask.
+    Call validate_binomial_counts once on fixed data before inference.
     Probabilities have shape (V,) or (P, V): each candidate predicts the mean
     success fraction for all regions of a donor. Concentration is a scalar
     (shared kappa) or shape (P,) (donor-specific kappas). It may be inferred in a
@@ -184,7 +173,11 @@ def grouped_beta_binomial_patient_log_likelihood(records, probabilities, concent
     zero even when parameters are invalid. Use float64 for large cell totals or
     very concentrated distributions; verify numerical accuracy in that regime.
     """
-    counts, totals, observed = records
+    counts, totals = jnp.asarray(counts), jnp.asarray(totals)
+    if counts.ndim != 2 or 0 in counts.shape or totals.shape != counts.shape:
+        raise ValueError('counts and totals must have the same nonempty shape (P, R)')
+    observed = _observation_mask(observed, counts.shape)
+    counts, totals = jnp.where(observed, counts, 0.), jnp.where(observed, totals, 0.)
     patients = counts.shape[0]
     probabilities = jnp.asarray(probabilities)
     if probabilities.ndim == 1:
@@ -216,3 +209,11 @@ def grouped_beta_binomial_patient_log_likelihood(records, probabilities, concent
              + gammaln(a + b) - gammaln(n + a + b))
     valid = valid_p & valid_kappa & valid_shapes & jnp.isfinite(terms)
     return jnp.sum(jnp.where(mask, jnp.where(valid, terms, -jnp.inf), 0.), axis=-1)
+
+
+def _observation_mask(observed, shape):
+    """Static mask checks also work while tracing a likelihood."""
+    observed = jnp.ones(shape, dtype=bool) if observed is None else jnp.asarray(observed)
+    if observed.shape != shape or observed.dtype != jnp.bool_:
+        raise ValueError(f'observed must be a Boolean mask with shape {shape}')
+    return observed

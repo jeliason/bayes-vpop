@@ -23,7 +23,7 @@ from bayes_vpop import make_model
 from bayes_vpop.cohorts import (bootstrap_moments, cohort_log_likelihood, weighted_resample_indices,
                                 weighted_mean_moments)
 from bayes_vpop.integration import gaussian_base_draws, normalized_log_weights, population_log_likelihood
-from bayes_vpop.observations import patient_records, gaussian_patient_log_likelihood
+from bayes_vpop.observations import (validate_measurements, gaussian_patient_log_likelihood)
 
 if __package__:
     from .sampler_checks import check_aies_complementary_update
@@ -292,7 +292,8 @@ def main():
             ipd = data['ipd'].copy()
             aggregate_mean = data['aggregate_mean'].copy()
             scale = jnp.asarray(data['measurement_scale'])
-    records = patient_records(ipd)
+    values = jnp.asarray(ipd)
+    validate_measurements(values)
     cohort = {'n': args.aggregate_n,
               'statistics': [{'observable': k, 'type': 'mean', 'transform': 'identity'} for k in range(2)],
               'observed_stats_transformed': jnp.asarray(aggregate_mean)}
@@ -307,7 +308,7 @@ def main():
         y = predict(emulator, theta)
         ipd_weights = study_weights(theta, 'ipd')
         aggregate_weights = study_weights(theta, 'aggregate')
-        conditional = gaussian_patient_log_likelihood(records, y[:, ipd_columns], scale)
+        conditional = gaussian_patient_log_likelihood(values, y[:, ipd_columns], scale)
         ipd_ll = population_log_likelihood(conditional, ipd_weights)
         if args.aggregate_method == 'direct':
             noisy_moments = weighted_mean_moments(

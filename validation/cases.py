@@ -12,7 +12,7 @@ from scipy.stats import multivariate_normal
 from bayes_vpop import make_model
 from bayes_vpop.cohorts import weighted_mean_moments
 from bayes_vpop.integration import gaussian_base_draws, normalized_log_weights, population_log_likelihood
-from bayes_vpop.observations import PatientRecords, gaussian_patient_log_likelihood
+from bayes_vpop.observations import (validate_measurements, gaussian_patient_log_likelihood)
 from examples.compare_mixed_samplers import difference, summarize
 from examples.validate_population import analytic_records, gaussian_data, selected_moments
 
@@ -48,7 +48,7 @@ def calibration(config, replicate, output):
     np.savez(output/'observations.npz', truth=truth, y=y, aggregate=aggregate,
              scale=scale, eligibility_width=width, cohort_n=n)
     y = jnp.asarray(y)
-    records = PatientRecords(y, jnp.ones_like(y, dtype=bool))
+    validate_measurements(y)
     noise = jnp.asarray(gaussian_base_draws(config['bank_size'], 1, seed+2))[:, 0]
 
     def analytic(z):
@@ -60,7 +60,7 @@ def calibration(config, replicate, output):
         latent = .4*z[0]+.3*jnp.exp(.35*z[1])*noise
         weight = jnp.exp(-.5*((latent-.25)/width)**2)
         prediction = jnp.broadcast_to(latent[:, None], (len(latent), y.shape[1]))
-        conditional = gaussian_patient_log_likelihood(records, prediction, scale)
+        conditional = gaussian_patient_log_likelihood(y, prediction, scale)
         mean, covariance = weighted_mean_moments(latent[:, None], n, weight, jnp.array([[scale**2]]))
         v = covariance[0, 0]
         return population_log_likelihood(conditional, weight)-.5*(jnp.log(2*jnp.pi*v)+(aggregate-mean[0])**2/v)
@@ -106,7 +106,7 @@ def stress_evaluate(z, noise, y, scale, width):
     center = jnp.linspace(.25, -.25, dimension)
     weight = jnp.exp(-.5*jnp.sum(((latent-center)/width)**2, axis=1))
     prediction = latent[:, jnp.arange(y.shape[1]) % dimension]
-    conditional = gaussian_patient_log_likelihood(PatientRecords(y, jnp.ones_like(y, dtype=bool)), prediction, scale)
+    conditional = gaussian_patient_log_likelihood(y, prediction, scale)
     terms = conditional+normalized_log_weights(weight)
     terms -= jax.scipy.special.logsumexp(terms, axis=1, keepdims=True)
     support = jnp.exp(-jax.scipy.special.logsumexp(2*terms, axis=1))
@@ -125,6 +125,7 @@ def stress(config, dimension, output):
                 mean, variance = selected_multivariate(truth, width, dimension)
                 latent = rng.normal(size=(8, dimension))*np.sqrt(variance)+mean
                 y = latent[:, np.arange(visits) % dimension]+rng.normal(0, scale, (8, visits))
+                validate_measurements(y)
                 datasets[f'y_{case}'] = y
                 reference = np.array([reference_loglik(y, z, scale, width, dimension) for z in points])
                 for size in config['stress_bank_sizes']:

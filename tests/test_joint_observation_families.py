@@ -8,8 +8,8 @@ from scipy.special import roots_legendre
 from scipy.stats import multinomial, norm
 
 from bayes_vpop.integration import marginal_patient_log_likelihood
-from bayes_vpop.observations import (patient_records, gaussian_patient_log_likelihood,
-                                   multinomial_records, multinomial_patient_log_likelihood)
+from bayes_vpop.observations import (gaussian_patient_log_likelihood,
+                                   multinomial_patient_log_likelihood)
 
 
 class JointObservationFamilyTests(unittest.TestCase):
@@ -19,8 +19,8 @@ class JointObservationFamilyTests(unittest.TestCase):
         probability = np.column_stack([p/2, p/2, 1-p])
         counts = [[1, 1, 8], [4, 4, 2]]
         measurements = [.15, .85]
-        continuous = gaussian_patient_log_likelihood(patient_records(np.array(measurements)[:, None]), p[:, None], .15)
-        categorical = multinomial_patient_log_likelihood(multinomial_records(counts), probability)
+        continuous = gaussian_patient_log_likelihood(np.array(measurements)[:, None], p[:, None], .15)
+        categorical = multinomial_patient_log_likelihood(counts, probability)
         # Enrollment probability p gives selected population density 2p.
         selected_weights = weights*p
         actual = marginal_patient_log_likelihood(continuous+categorical, selected_weights)
@@ -34,16 +34,12 @@ class JointObservationFamilyTests(unittest.TestCase):
 
     def test_missing_modality_leaves_the_observed_modality_unchanged(self):
         p = np.array([.2, .5, .8])
-        categorical = multinomial_patient_log_likelihood(
-            multinomial_records([[2, 1, 7]]), np.column_stack([p/2, p/2, 1-p]))
-        continuous = gaussian_patient_log_likelihood(
-            patient_records([[np.nan]], observed=[[False]]), p[:, None], .2)
+        categorical = multinomial_patient_log_likelihood([[2, 1, 7]], np.column_stack([p/2, p/2, 1-p]))
+        continuous = gaussian_patient_log_likelihood([[np.nan]], p[:, None], .2, observed=[[False]])
         np.testing.assert_allclose(marginal_patient_log_likelihood(continuous+categorical),
                                    marginal_patient_log_likelihood(categorical))
-        missing_counts = multinomial_patient_log_likelihood(
-            multinomial_records([[np.nan, np.nan, np.nan]], observed=[False]),
-            np.column_stack([p/2, p/2, 1-p]))
-        observed = gaussian_patient_log_likelihood(patient_records([[.4]]), p[:, None], .2)
+        missing_counts = multinomial_patient_log_likelihood([[np.nan, np.nan, np.nan]], np.column_stack([p/2, p/2, 1-p]), observed=[False])
+        observed = gaussian_patient_log_likelihood([[.4]], p[:, None], .2)
         np.testing.assert_allclose(marginal_patient_log_likelihood(observed+missing_counts),
                                    marginal_patient_log_likelihood(observed))
 

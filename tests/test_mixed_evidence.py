@@ -11,14 +11,15 @@ from scipy.stats import norm
 from bayes_vpop import make_model
 from bayes_vpop.cohorts import bootstrap_moments, cohort_log_likelihood, weighted_resample_indices
 from bayes_vpop.integration import population_log_likelihood
-from bayes_vpop.observations import patient_records, gaussian_patient_log_likelihood
+from bayes_vpop.observations import (validate_measurements, gaussian_patient_log_likelihood)
 from examples.mixed_evidence import mean_observation_moments
 
 
 class MixedEvidenceTests(unittest.TestCase):
     def test_independent_blocks_match_analytic_joint_density(self):
         nodes, weights = roots_hermitenorm(64)
-        records = patient_records([[.6]])
+        values = jnp.asarray([[.6]])
+        validate_measurements(values)
         cohort = {'n': 5, 'statistics': [{'observable': 0, 'type': 'mean', 'transform': 'identity'}],
                   'observed_stats_transformed': jnp.array([.3])}
         uniforms = jnp.asarray(np.random.default_rng(12).random((16384, 5)))
@@ -27,7 +28,7 @@ class MixedEvidenceTests(unittest.TestCase):
         def components(mu, w):
             predictions = mu + jnp.exp(w) * jnp.asarray(nodes[:, None])
             ipd = population_log_likelihood(
-                gaussian_patient_log_likelihood(records, predictions, .4), jnp.asarray(weights))
+                gaussian_patient_log_likelihood(values, predictions, .4), jnp.asarray(weights))
             moments = bootstrap_moments([cohort], predictions, [indices])[0]
             aggregate = cohort_log_likelihood([cohort], [mean_observation_moments(moments, [.4], 5)])
             return ipd, aggregate

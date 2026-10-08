@@ -19,8 +19,8 @@ from scipy.special import expit
 from bayes_vpop import make_model
 from bayes_vpop.cohorts import weighted_mean_moments
 from bayes_vpop.integration import gaussian_base_draws, normalized_log_weights, population_log_likelihood
-from bayes_vpop.observations import (patient_records, gaussian_patient_log_likelihood,
-                                   multinomial_records, multinomial_patient_log_likelihood)
+from bayes_vpop.observations import (validate_measurements, gaussian_patient_log_likelihood,
+                                   validate_multinomial_counts, multinomial_patient_log_likelihood)
 if __package__:
     from .compare_mixed_samplers import summarize, difference
 else:
@@ -55,14 +55,8 @@ def candidate_records(z, noise, y, scale, width):
     latent = .4*z[0] + .3*jnp.exp(.35*z[1])*noise[:, 0]
     weights = jnp.exp(-.5*((latent-.25)/width)**2)
     prediction = jnp.broadcast_to(latent[:, None], (len(latent), y.shape[1]))
-    conditional = gaussian_patient_log_likelihood(patient_records_from_arrays(y), prediction, scale)
+    conditional = gaussian_patient_log_likelihood(y, prediction, scale)
     return conditional, latent, weights
-
-
-def patient_records_from_arrays(y):
-    # Data were validated outside JIT; this wrapper contains no host conversions.
-    from bayes_vpop.observations import PatientRecords
-    return PatientRecords(y, jnp.ones_like(y, dtype=bool))
 
 
 def fit(loglik, output, seed, warmup, samples):
@@ -92,7 +86,7 @@ def recovery(args):
     truth = np.asarray(truths[args.replicate])
     scale, width, cohort_n = .2, .6, 40
     y, aggregate = gaussian_data(truth, 64, 3, scale, width, 700+args.replicate, cohort_n)
-    y = patient_records(y).values
+    validate_measurements(y)
     noise = jnp.asarray(gaussian_base_draws(8192, 1, 900+args.replicate))
     np.savez(args.output/'observations.npz', y=y, aggregate=aggregate, truth=truth,
              measurement_sd=scale, eligibility_width=width, aggregate_n=cohort_n)
@@ -128,7 +122,7 @@ def stress(args):
         for scale in [.05, .2]:
             for width in [.15, .6]:
                 y, _ = gaussian_data(truth, 8, visits, scale, width, 100+visits)
-                y = patient_records(y).values
+                validate_measurements(y)
                 reference = np.array([analytic_records(y, jnp.asarray(z), scale, width) for z in points])
 
                 @jax.jit
@@ -159,8 +153,9 @@ def counts_recovery(args):
     latent = rng.normal(.4*truth[0], .3*np.exp(.35*truth[1]), 100)
     totals = rng.integers(30, 101, len(latent))
     positive = rng.binomial(totals, expit(latent))
-    records = multinomial_records(np.column_stack([positive, totals-positive]))
-    np.savez(args.output/'observations.npz', counts=records.counts, truth=truth)
+    counts = np.column_stack([positive, totals-positive])
+    validate_multinomial_counts(counts)
+    np.savez(args.output/'observations.npz', counts=counts, truth=truth)
     report = {'kind': 'multinomial_recovery', 'truth': truth.tolist(), 'fits': {}}
     # Independent scrambles; multinomial observations are exact conditional on
     # probabilities, but population integration remains numerical.
@@ -168,7 +163,7 @@ def counts_recovery(args):
         noise = jnp.asarray(gaussian_base_draws(8192, 1, seed))[:, 0]
         def ll(z):
             p = jax.nn.sigmoid(.4*z[0]+.3*jnp.exp(.35*z[1])*noise)
-            return population_log_likelihood(multinomial_patient_log_likelihood(records, jnp.stack([p, 1-p], axis=1)))
+            return population_log_likelihood(multinomial_patient_log_likelihood(counts, jnp.stack([p, 1-p], axis=1)))
         result = fit(ll, args.output/f'{name}.npz', 1400, args.warmup, args.samples)
         interval = np.asarray(result['interval_90'])
         result['truth_in_90_interval'] = ((interval[0] <= truth) & (truth <= interval[1])).tolist()
