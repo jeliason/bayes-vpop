@@ -1,4 +1,4 @@
-"""Joint patient records with Gaussian measurements or multinomial counts."""
+"""Joint patient records with continuous, multinomial, or grouped count data."""
 
 from typing import NamedTuple
 
@@ -127,3 +127,92 @@ def multinomial_patient_log_likelihood(records, probabilities):
     coefficient = gammaln(counts.sum(axis=-1) + 1) - gammaln(counts + 1).sum(axis=-1)
     result = coefficient[:, None] + log_terms.sum(axis=-1)
     return jnp.where(observed[:, None], jnp.where(valid & possible, result, -jnp.inf), 0.)
+
+
+class GroupedBinomialRecords(NamedTuple):
+    """Counts and denominators (patients, regions), with a matching mask."""
+
+    counts: jnp.ndarray
+    totals: jnp.ndarray
+    observed: jnp.ndarray
+
+
+def grouped_binomial_records(counts, totals, observed=None):
+    """Validate fixed grouped binary counts outside JIT.
+
+    Rows are independent real patients; columns are regions/repeated groups
+    within each patient. Both counts and totals have shape (P, R). Different
+    numbers of regions can be padded using an explicit Boolean (P, R) mask;
+    masked entries may contain NaNs. Source IDs remain in application code.
+    Observed counts and totals must be finite integers with 0 <= count <= total.
+    An observed zero denominator must have count zero and carries no information.
+    Missingness and denominators are conditioned on, not modeled.
+    """
+    counts, totals = np.asarray(counts, dtype=float), np.asarray(totals, dtype=float)
+    if counts.ndim != 2 or 0 in counts.shape or totals.shape != counts.shape:
+        raise ValueError('counts and totals must have the same nonempty shape (P, R)')
+    observed = np.ones(counts.shape, dtype=bool) if observed is None else np.asarray(observed)
+    if observed.shape != counts.shape or observed.dtype != np.dtype(bool):
+        raise ValueError('observed must be a Boolean mask with shape (P, R)')
+    y, n = counts[observed], totals[observed]
+    valid = (np.isfinite(y) & np.isfinite(n) & (y >= 0) & (y <= n)
+             & (y == np.floor(y)) & (n == np.floor(n)))
+    if not np.all(valid):
+        raise ValueError('observed counts/totals must be finite integers with 0 <= count <= total')
+    return GroupedBinomialRecords(jnp.asarray(np.where(observed, counts, 0.)),
+                                  jnp.asarray(np.where(observed, totals, 0.)),
+                                  jnp.asarray(observed))
+
+
+def grouped_beta_binomial_patient_log_likelihood(records, probabilities, concentration):
+    """Return grouped conditional log-likelihoods (real patients, candidates).
+
+    Probabilities have shape (V,) or (P, V): each candidate predicts the mean
+    success fraction for all regions of a donor. Concentration is a scalar
+    (shared kappa) or shape (P,) (donor-specific kappas). It may be inferred in a
+    NumPyro model, including a hierarchical prior; no prior is imposed here.
+
+    Region fractions are independent Beta(kappa*p, kappa*(1-p)) draws conditional
+    on donor parameters and concentration. Finite counts are binomial given
+    those fractions. The fractions are marginalized analytically, then region
+    log probabilities are SUMMED WITHIN EACH DONOR before population integration.
+    Add linked modalities to this (P, V) array before integrating them together.
+
+    Requires 0 < p < 1 and finite positive kappa; exact endpoints are not treated
+    as degenerate beta distributions. Invalid parameters give -inf for affected
+    informative donor/candidate pairs. Missing and zero-trial regions contribute
+    zero even when parameters are invalid. Use float64 for large cell totals or
+    very concentrated distributions; verify numerical accuracy in that regime.
+    """
+    counts, totals, observed = records
+    patients = counts.shape[0]
+    probabilities = jnp.asarray(probabilities)
+    if probabilities.ndim == 1:
+        probabilities = probabilities[None, :]
+    if (probabilities.ndim != 2 or probabilities.shape[0] not in (1, patients)
+            or probabilities.shape[1] == 0):
+        raise ValueError('probabilities must have shape (V,) or (P, V)')
+    concentration = jnp.asarray(concentration)
+    if concentration.ndim == 0:
+        concentration = jnp.broadcast_to(concentration, (patients,))
+    if concentration.shape != (patients,):
+        raise ValueError('concentration must be scalar or have shape (P,)')
+    p, kappa = probabilities[..., None], concentration[:, None, None]
+    mask = (observed & (totals > 0))[:, None, :]
+    valid_p = jnp.isfinite(p) & (p > 0) & (p < 1)
+    valid_kappa = jnp.isfinite(kappa) & (kappa > 0)
+    safe_p = jnp.where(mask & valid_p, p, .5)
+    safe_kappa = jnp.where(mask & valid_kappa, kappa, 2.)
+    a, b = safe_kappa * safe_p, safe_kappa * (1 - safe_p)
+    valid_shapes = jnp.isfinite(a) & jnp.isfinite(b) & (a > 0) & (b > 0)
+    a, b = jnp.where(valid_shapes, a, 1.), jnp.where(valid_shapes, b, 1.)
+    y, n = counts[:, None, :], totals[:, None, :]
+    # Direct log-gamma form avoids the approximate log-beta implementation's
+    # ~1e-6 errors at moderate concentrations even when JAX uses float64.
+    # As with other log-gamma differences, very large arguments need an audit.
+    terms = (gammaln(n + 1) - gammaln(y + 1) - gammaln(n - y + 1)
+             + gammaln(y + a) - gammaln(a)
+             + gammaln(n - y + b) - gammaln(b)
+             + gammaln(a + b) - gammaln(n + a + b))
+    valid = valid_p & valid_kappa & valid_shapes & jnp.isfinite(terms)
+    return jnp.sum(jnp.where(mask, jnp.where(valid, terms, -jnp.inf), 0.), axis=-1)

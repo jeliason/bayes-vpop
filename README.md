@@ -44,7 +44,7 @@ model = make_model(likelihood, dimension=1)
 | `model` | Standardized population prior and NumPyro likelihood factor |
 | `likelihood` | Untransformed finite-cohort summaries and synthetic likelihood |
 | `cohorts` | Transformed summaries, weighted resampling, direct mean moments, joint covariance |
-| `observations` | Masked patient records and conditional Gaussian observation likelihoods |
+| `observations` | Masked Gaussian records, multinomial counts, and grouped beta-binomial counts |
 | `integration` | Fixed Gaussian/Sobol banks, eligibility-normalized patient likelihoods |
 | `reduction` | Whitened sensitivity bases and omitted-coordinate covariance |
 | `reconstruction` | Conditional Gaussian draws in omitted directions |
@@ -136,9 +136,84 @@ integration only when their conditional independence is justified. Repeated
 regions, overlapping categories, or extra-multinomial variation require further
 modeling.
 
+### Grouped binary counts and donor heterogeneity
+
+For binary counts from several regions of the same donor, preserve one row per
+donor and one column per region. Use a Boolean mask to pad donors with fewer
+regions. For CD8 composition, `counts` is CD8 and `totals` is CD4 + CD8; totals
+are observed denominators, not the number of independent patients.
+
+```python
+from bayes_vpop.observations import (
+    grouped_binomial_records, grouped_beta_binomial_patient_log_likelihood,
+)
+
+records = grouped_binomial_records(
+    counts=[[3, 8, 5], [12, 9, float("nan")]],
+    totals=[[10, 20, 15], [20, 18, float("nan")]],
+    observed=[[True, True, True], [True, True, False]],
+)
+p = jnp.array([.2, .5, .8])  # model-predicted mean fractions for three candidates
+conditional = grouped_beta_binomial_patient_log_likelihood(records, p, concentration=20.)
+total = population_log_likelihood(conditional)  # conditional.shape == (2, 3)
+```
+
+Each region has a latent fraction drawn from `Beta(kappa*p, kappa*(1-p))`, then
+binomial cell counts given that fraction. The likelihood integrates out region
+fractions analytically and sums region log probabilities within each donor
+**before** population integration. Regions are independent conditional on the
+donor's mechanistic parameters and concentration; this does not model additional
+spatial correlation or preferential ROI selection.
+
+`concentration` accepts a scalar or a vector of length `P` (one per real donor).
+`probabilities` accepts `(V,)` or `(P, V)`. A vector of donor concentrations works
+with a noncentered NumPyro hierarchy in the callable passed to `make_model`:
+
+```python
+import numpyro
+import numpyro.distributions as dist
+
+# Inside the NumPyro model/likelihood callable. These priors are illustrative.
+log_kappa_mean = numpyro.sample("log_kappa_mean", dist.Normal(jnp.log(20.), 1.))
+if hierarchical:
+    log_kappa_sd = numpyro.sample("log_kappa_sd", dist.HalfNormal(.5))
+    offsets = numpyro.sample("kappa_offset", dist.Normal(0, 1).expand([P]).to_event(1))
+    kappa = jnp.exp(log_kappa_mean + log_kappa_sd * offsets)
+else:
+    kappa = jnp.exp(log_kappa_mean)
+conditional = grouped_beta_binomial_patient_log_likelihood(records, p, kappa)
+```
+
+Small `log_kappa_sd` shrinks donor concentrations toward a common value. The
+hierarchy assumes these donor effects are independent of the mechanistic patient
+parameters. With only three or four regions per donor, concentration and its
+between-donor spread may remain prior-sensitive; compare shared and hierarchical
+fits and check predictive ROI variation. The numerical observation helper assigns
+no priors and does not force either model choice.
+
+Observed counts/totals must be finite integers satisfying `0 <= count <= total`.
+Missing regions and observed `(0, 0)` regions contribute zero. Probabilities must
+be strictly between zero and one, and concentrations finite and positive;
+invalid parameters reject the affected informative donor/candidate pair. Exact
+probability endpoints are not implemented as degenerate beta limits. Use float64
+for large cell totals or large concentrations and check numerical accuracy.
+
+`PYTHONPATH=src python examples/grouped_counts.py --mode both` demonstrates both
+models on the same synthetic nine-donor dataset with three or four ROIs per donor.
+Use `--output output/grouped-counts` to save observations, settings and chain draws;
+the output directory must be new. The example exposes prior scales and reports
+sampling diagnostics; it does not establish repeated-simulation calibration or
+candidate-bank convergence. Deterministic tests separately check the probability
+law, grouped integration against quadrature, gradients and both model densities.
+The full validation configuration also checks grouped-count integration across
+bank sizes. Its deliberately demanding probes exposed inadequate candidate
+support even in some 8,192- and 32,768-candidate cases; see the
+[validation guide](validation/README.md). The small bank in this wiring example
+is not a recommended production size.
+
 Run `python examples/patient_records.py` for a small AIES/differential-evolution
 example with eligibility. It is a wiring demonstration, not a convergence study.
-Both MCMC examples check the complementary-ensemble update before sampling.
+Both AIES examples check the complementary-ensemble update before sampling.
 The workspace's PyPI NumPyro 0.21.0 fails that check; use the paper's corrected
 environment (commit `2fc2fa2924d319eeb5b9f2ffff35686441547a12`) with `PYTHONPATH=src`
 to load this worktree's package. The numerical likelihood helpers do not depend
@@ -252,7 +327,8 @@ the batch length can make efficiency estimates unreliable.
 `make test` runs the fast synthetic regression suite. `make validate` stages a
 versioned snapshot and submits the full Rockfish CPU suite: fast tests, 32
 prior-predictive recovery/calibration datasets against an analytic reference,
-and integration stress in 1, 2, 4, and 8 latent dimensions. Each run records seeds,
+integration stress in 1, 2, 4, and 8 latent dimensions, and shared/hierarchical
+grouped-count integration checks. Each run records seeds,
 source hashes, observations, posterior draws, and explicit regression gates.
 Submission success is not a validation verdict; the dependent report job produces
 the final PASS/FAIL assessment and records failures without dropping replicates.
