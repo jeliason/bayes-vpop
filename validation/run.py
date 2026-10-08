@@ -12,7 +12,8 @@ import sys
 
 def tasks(config):
     return ([dict(kind='calibration', replicate=i) for i in range(config['calibration_replicates'])]
-            + [dict(kind='stress', dimension=d) for d in config['stress_dimensions']])
+            + [dict(kind='stress', dimension=d) for d in config['stress_dimensions']]
+            + [dict(kind='grouped_counts', mode=m) for m in config.get('grouped_counts', {}).get('modes', [])])
 
 
 def digest(value):
@@ -27,7 +28,14 @@ def load_config(path):
         raise ValueError('Use >=4 chains, >=100 samples, and positive warmup')
     if config['calibration_replicates'] < 1 or not config['stress_dimensions']:
         raise ValueError('Calibration and stress cases are required')
-    for size in [config['bank_size'], *config['stress_bank_sizes']]:
+    grouped = config.get('grouped_counts', {})
+    if grouped:
+        if (grouped['modes'] != ['shared', 'hierarchical'] or grouped['scrambles'] < 1
+                or not grouped['totals'] or not grouped['concentrations']
+                or min(grouped['totals']) < 1 or min(grouped['concentrations']) <= 0
+                or not any(n >= grouped['gated_bank_size'] for n in grouped['bank_sizes'])):
+            raise ValueError('Invalid grouped-count stress configuration')
+    for size in [config['bank_size'], *config['stress_bank_sizes'], *grouped.get('bank_sizes', [])]:
         if size < 1 or size & (size-1):
             raise ValueError('Bank sizes must be powers of two')
     return config
@@ -80,8 +88,13 @@ def run_task(root, manifest_path, index, output):
     folder.mkdir(parents=True, exist_ok=False)
     if task['kind'] == 'calibration':
         report = calibration(record['config'], task['replicate'], folder)
-    else:
+    elif task['kind'] == 'stress':
         report = stress(record['config'], task['dimension'], folder)
+    elif task['kind'] == 'grouped_counts':
+        from .grouped_counts import stress as grouped_stress
+        report = grouped_stress(record['config'], task['mode'], folder)
+    else:
+        raise ValueError(f'Unknown validation task: {task}')
     report.update(task=task, manifest_sha256=record['manifest_sha256'],
                   environment=dict(python=sys.version, numpy=np.__version__, jax=jax.__version__,
                                    numpyro=importlib.metadata.version('numpyro'),
@@ -92,7 +105,7 @@ def run_task(root, manifest_path, index, output):
     temporary.replace(folder/'report.json')
 
 
-def assess(calibration, stress, config):
+def assess(calibration, stress, config, grouped_counts=None):
     """Predeclared regression gates; challenging integration cases remain visible."""
     from scipy.stats import binomtest
     failures, coverage = [], []
@@ -145,7 +158,27 @@ def assess(calibration, stress, config):
             failures.append(f'stress dimension {row["dimension"]} case {row["case"]}: benign accuracy')
     if not any(row['benign'] for row in rows):
         failures.append('missing_benign_accuracy_checks')
+    grouped_counts = grouped_counts or []
+    settings = config.get('grouped_counts', {})
+    expected_modes = settings.get('modes', [])
+    if (len(grouped_counts) != len(expected_modes)
+            or {r['mode'] for r in grouped_counts} != set(expected_modes)):
+        failures.append('missing_or_duplicate_grouped_count_modes')
+    grouped_rows = [row for report in grouped_counts for row in report['rows']]
+    if settings:
+        expected = {(m, k, n, size, scramble) for m in expected_modes
+                    for k in settings['concentrations'] for n in settings['totals']
+                    for size in settings['bank_sizes'] for scramble in range(settings['scrambles'])}
+        actual = {(r['mode'], r['concentration'], r['total'], r['bank_size'], r['scramble']) for r in grouped_rows}
+        if len(grouped_rows) != len(expected) or actual != expected:
+            failures.append('missing_or_duplicate_grouped_count_cases')
+        for row in grouped_rows:
+            error = row['max_log_ratio_error']
+            if (not math.isfinite(error) or not math.isfinite(row['min_effective_candidates'])
+                    or (row['bank_size'] >= settings['gated_bank_size'] and error > gates['benign_log_ratio_error'])):
+                failures.append(f'grouped_counts {row["mode"]}: integration accuracy')
     return dict(passed=not failures, failures=failures, coverage=coverage,
+                grouped_count_cases=len(grouped_rows),
                 stress_cases=len(rows), inadequate_stress_cases=sum(not r['adequate'] for r in rows))
 
 
@@ -164,7 +197,8 @@ def summarize(manifest_path, output):
         reports.append(report)
     calibration = [r for r in reports if r['kind'] == 'calibration']
     stress = [r for r in reports if r['kind'] == 'stress']
-    assessment = assess(calibration, stress, record['config'])
+    grouped_counts = [r for r in reports if r['kind'] == 'grouped_counts']
+    assessment = assess(calibration, stress, record['config'], grouped_counts)
     if missing:
         assessment['passed'] = False
         assessment['failures'].append(f'missing task reports: {missing}')
@@ -194,7 +228,16 @@ def summarize(manifest_path, output):
         rows = report['rows']
         lines.append(f"| {report['dimension']} | {sum(not r['adequate'] for r in rows)}/{len(rows)} | "
                      f"{max(r['max_log_ratio_error'] for r in rows):.4g} | {min(r['min_effective_candidates'] for r in rows):.2f} |")
-    lines += ['', 'Stress adequacy uses a maximum absolute log-likelihood-ratio error of 0.1 against an analytic '
+    lines += ['', '## Grouped count integration', '',
+              '| Concentration mode | Cases | Worst log-ratio error |', '| --- | ---: | ---: |']
+    for report in grouped_counts:
+        lines.append(f'| {report["mode"]} | {len(report["rows"])} | '
+                     f'{max((r["max_log_ratio_error"] for r in report["rows"]), default=float("nan")):.4g} |')
+    lines += ['', 'Grouped counts use independent adaptive quadrature over a logistic-normal population, '
+              'with nine donors and three or four regions per donor. Concentrations are fixed at each '
+              'probe, including donor-specific values in hierarchical mode. This checks likelihood integration, '
+              'not hyperparameter recovery or repeated-simulation calibration.', '',
+              'Stress adequacy uses a maximum absolute log-likelihood-ratio error of 0.1 against an analytic '
               'selected-Gaussian reference. These fixed-point checks include deliberately concentrated cases. '
               'A suite PASS requires finite results and accuracy in the predeclared benign cases; it does not '
               'certify every stress case or make 8,192 candidates universally sufficient.', '', '## Failures', '']

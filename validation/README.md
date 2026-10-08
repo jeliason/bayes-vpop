@@ -52,6 +52,22 @@ run and captured in its manifest.
   8,192, and 32,768 candidates are compared against an analytic selected-Gaussian
   likelihood at five population-parameter points. The resulting 432 cases
   distinguish record information from integration dimensionality.
+- **Two grouped-count integration tasks.** Shared and donor-specific concentrations
+  are checked against independent adaptive quadrature for a logistic-normal
+  patient population. Nine donors have three or four ROIs each. Concentrations
+  5, 20, and 80, denominators 50 and 300, and two independent Sobol banks at each
+  of 512, 8,192, 32,768 and 131,072 candidates produce 96 cases at three population probes.
+  Every 131,072-candidate case must have log-likelihood-ratio error <= 0.05;
+  all cases must be finite. These are conditional integration checks with fixed
+  donor concentrations, not calibration of the hierarchy's hyperparameters.
+
+The first grouped-count audit required error <= 0.05 at 8,192 candidates and
+failed in three shared-concentration cases (worst error 0.0912, as few as 3.6
+effective candidates for one donor). At 32,768, one shared case still failed
+(error 0.0537). The expanded configuration retains the smaller-bank cases and
+increases the gated computational budget to 131,072,
+keeping the same accuracy tolerance, observations, probes and seeds. This is a
+bank-size correction, not evidence that 8,192 is sufficient for grouped counts.
 
 Selection acts on every latent coordinate in the stress tests. Repeated
 measurements of a coordinate share that patient's latent value. The stress
@@ -89,6 +105,11 @@ the versioned configuration when the change introduces a new inference regime.
 The default repeated calibration currently covers Gaussian mixed evidence;
 multinomial probability/integration and linked Gaussian/count checks are in the
 fast tier, with the earlier count-recovery example available separately.
+Grouped beta-binomial support, gradients, missing ROIs, grouping and both
+NumPyro model densities are also in the fast tier. The full suite includes
+the grouped-count integration tasks above. `examples/grouped_counts.py` separately
+demonstrates sampling shared and hierarchical concentration models on the same
+few-ROI dataset; its illustrative priors and one dataset are not a coverage study.
 
 Add new scientific acceptance criteria before collecting their outcomes. A failed
 criterion calls for diagnosis; do not silently loosen it or substitute favorable

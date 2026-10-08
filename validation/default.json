@@ -17,6 +17,14 @@
   "stress_eligibility_width": [0.15, 0.6],
   "stress_bank_sizes": [2048, 8192, 32768],
   "stress_scrambles": 2,
+  "grouped_counts": {
+    "modes": ["shared", "hierarchical"],
+    "concentrations": [5, 20, 80],
+    "totals": [50, 300],
+    "bank_sizes": [512, 8192, 32768, 131072],
+    "scrambles": 2,
+    "gated_bank_size": 131072
+  },
   "gates": {
     "max_rhat": 1.01,
     "min_ess": 400,

@@ -14,6 +14,7 @@ from validation.run import assess, manifest, tasks, verify_manifest, verify_reco
 
 def fixture():
     config = json.loads((Path(__file__).parents[1]/'validation/default.json').read_text())
+    config.pop('grouped_counts', None)  # Legacy Gaussian fixture; grouped gates have their own check below.
     config.update(stress_dimensions=[1], stress_visits=[1, 12], stress_measurement_sd=[.5],
                   stress_eligibility_width=[.6], stress_bank_sizes=[8192], stress_scrambles=1)
     calibration = []
@@ -30,6 +31,23 @@ def fixture():
 
 
 class ValidationSuiteTests(unittest.TestCase):
+    def test_grouped_count_reports_are_required_and_accuracy_is_gated(self):
+        config, calibration, stress = fixture()
+        config['grouped_counts'] = dict(modes=['shared', 'hierarchical'], concentrations=[20],
+                                        totals=[50], bank_sizes=[8192], scrambles=1, gated_bank_size=8192)
+        reports = [dict(mode=mode, rows=[dict(mode=mode, concentration=20, total=50,
+                                             bank_size=8192, scramble=0, max_log_ratio_error=.01,
+                                             min_effective_candidates=200)])
+                   for mode in config['grouped_counts']['modes']]
+        self.assertEqual(len(tasks(config)), 35)
+        self.assertTrue(assess(calibration, stress, config, reports)['passed'])
+        self.assertFalse(assess(calibration, stress, config, reports[:1])['passed'])
+        reports[0]['rows'][0]['max_log_ratio_error'] = .2
+        self.assertFalse(assess(calibration, stress, config, reports)['passed'])
+        reports[0]['rows'][0]['max_log_ratio_error'] = .01
+        reports[1]['rows'] = []
+        self.assertFalse(assess(calibration, stress, config, reports)['passed'])
+
     def test_hard_stress_limits_remain_visible_without_failing_regression(self):
         config, calibration, stress = fixture()
         result = assess(calibration, stress, config)
