@@ -131,3 +131,58 @@ def derive_observable(evidence, observables, observable_id, *, sample_keys):
         results.append(dict(zip(sample_keys, key), observable_id=observable_id,
                             **resolve(observable_id)))
     return results
+
+
+def group_measurements(rows, *, group_keys, measurement_keys, value_columns):
+    """Pack row dictionaries into padded arrays without pooling measurements.
+
+    Return (arrays, groups, row_indices). Each named value column becomes a
+    (groups, measurements) float array; blank/None values and padding become NaN.
+    Form likelihood masks from the required components, e.g. finite numerator
+    AND denominator. Supplied nonfinite values are errors, not missing values.
+    `groups` contains key tuples in first-seen order. `row_indices` indexes the
+    input rows (padding is -1), retaining access to IDs and provenance without
+    another record schema. Measurement order within groups is also first-seen.
+
+    Group keys identify independent patients (include cohort when IDs are local).
+    Measurement keys identify linked observations, including scenario and time
+    when applicable. Duplicate keys fail. Blank group identifiers are rejected;
+    blank measurement context is retained literally, never resolved implicitly.
+    This is setup code, not a JIT function; likelihood validation remains separate.
+    """
+    import numpy as np
+
+    names = (group_keys, measurement_keys, value_columns)
+    if any(isinstance(x, str) for x in names):
+        raise ValueError('column names must be sequences, not strings')
+    group_keys, measurement_keys, value_columns = map(tuple, names)
+    if any(not x or len(set(x)) != len(x) for x in (group_keys, measurement_keys, value_columns)):
+        raise ValueError('column sequences must be nonempty and unique')
+    if set(group_keys) & set(measurement_keys):
+        raise ValueError('group and measurement keys must be disjoint')
+    rows, groups, seen = list(rows), {}, set()
+    for i, row in enumerate(rows):
+        group = tuple(row[k] for k in group_keys)
+        measurement = tuple(row[k] for k in measurement_keys)
+        if any(x is None or x == '' for x in group):
+            raise ValueError('group identifiers must not be missing')
+        if (group, measurement) in seen:
+            raise ValueError(f'Duplicate measurement: {group}, {measurement}')
+        seen.add((group, measurement))
+        groups.setdefault(group, []).append(i)
+    if not groups:
+        raise ValueError('No measurements to group')
+    shape = (len(groups), max(map(len, groups.values())))
+    arrays = {k: np.full(shape, np.nan) for k in value_columns}
+    indices = np.full(shape, -1, dtype=int)
+    for p, members in enumerate(groups.values()):
+        for r, i in enumerate(members):
+            indices[p, r] = i
+            for k in value_columns:
+                raw = rows[i][k]
+                if raw is not None and raw != '':
+                    value = float(raw)
+                    if not math.isfinite(value):
+                        raise ValueError(f'Nonfinite {k} in row {i}; use None for missing data')
+                    arrays[k][p, r] = value
+    return arrays, tuple(groups), indices

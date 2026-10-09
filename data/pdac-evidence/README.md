@@ -137,6 +137,40 @@ choosing a likelihood. Use individual measurements; transforming cohort summary
 statistics does not recover individual-level evidence. Cross-time changes and
 cross-sample pairings require separate support.
 
+## Connecting to inference
+
+`group_measurements` packs selected columns of derived rows into padded arrays,
+grouped by explicit patient keys. It returns the arrays, ordered group keys and
+indices back into the derived rows (`-1` for padding). IDs and evidence provenance
+remain accessible through those indices. Missing values become NaN; the caller
+forms the mask required by its likelihood. No count pooling occurs.
+
+[examples/pdac_counts.py](../../examples/pdac_counts.py) connects this to the
+existing grouped beta-binomial and NumPyro model:
+
+```python
+from examples.pdac_counts import load_counts, make_imc_model
+
+data = load_counts()  # 9 donors x 4 slots, 34 observed ROIs
+model = make_imc_model(data, predict_states, dimension, mode='hierarchical')
+```
+
+The application supplies `predict_states(z_mu, z_w)`, evaluating its fixed
+virtual-patient bank and returning the six native CD4/CD8 state arrays. Predictions
+may be `(V,)` or `(P, V)`; patient-specific predictions follow `data['groups']`.
+The example maps these to CD8/(CD4+CD8), sums ROI log likelihoods within donors,
+then integrates each donor over equally weighted candidates. Shared and partially
+pooled donor concentrations reuse the same model factory and explicit illustrative
+priors. The loader rejects mixed scenario/time contexts, since this mapping uses
+one probability per candidate and donor across its ROIs.
+
+Run `PYTHONPATH=src python -m examples.pdac_counts` for a table-to-likelihood wiring
+check. It requires neither raw images nor the PDAC checkout. Missing components
+are masked; measured `(0, 0)` count/total pairs remain observed and contribute no
+information. This connection does not assign treatment, execute catalog formula
+strings, or run a mechanistic calibration. Population transforms, clinical
+alignment and prior choices remain explicit application responsibilities.
+
 ## Using and maintaining the formulas
 
 Use qualified species names and model-native units. The generated

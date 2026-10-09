@@ -206,6 +206,11 @@ invalid parameters reject the affected informative donor/candidate pair. Exact
 probability endpoints are not implemented as degenerate beta limits. Use float64
 for large cell totals or large concentrations and check numerical accuracy.
 
+`PYTHONPATH=src python -m examples.pdac_counts` connects the evidence tables to
+the grouped likelihood (34 ROIs, nine donors). Its `make_imc_model` accepts a
+caller-supplied PDAC state predictor and supports shared or partially pooled
+concentrations; see the [evidence guide](data/pdac-evidence/README.md#connecting-to-inference).
+
 `PYTHONPATH=src python examples/grouped_counts.py --mode both` demonstrates both
 models on the same synthetic nine-donor dataset with three or four ROIs per donor.
 Use `--output output/grouped-counts` to save observations, settings and chain draws;

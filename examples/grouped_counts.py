@@ -20,10 +20,14 @@ from bayes_vpop.observations import (validate_binomial_counts,
                                    grouped_beta_binomial_patient_log_likelihood)
 
 
-def make_grouped_model(counts, totals, base_draws, mode='shared', *, observed=None,
-                       log_kappa_center=np.log(20.), log_kappa_prior_sd=1.,
-                       heterogeneity_prior_sd=.5):
-    """Example model; replace its population simulator and priors for an application.
+def make_count_model(counts, totals, predict_probabilities, dimension, mode='shared', *, observed=None,
+                     log_kappa_center=np.log(20.), log_kappa_prior_sd=1.,
+                     heterogeneity_prior_sd=.5):
+    """Compose a probability callback with grouped counts and illustrative priors.
+
+    predict_probabilities(z_mu, z_w) returns (V,) or (P, V) probabilities,
+    using a fixed integration bank. Patient-specific predictions must follow
+    the counts row order. Candidates have equal integration weights here.
 
     Hierarchical concentrations use a noncentered lognormal hierarchy. Its
     donor offsets are sampled nuisance parameters, not new virtual-patient
@@ -37,9 +41,6 @@ def make_grouped_model(counts, totals, base_draws, mode='shared', *, observed=No
             or log_kappa_prior_sd <= 0 or not np.isfinite(heterogeneity_prior_sd)
             or heterogeneity_prior_sd <= 0):
         raise ValueError('prior center must be finite and prior scales finite and positive')
-    base_draws = jnp.asarray(base_draws)
-    if base_draws.ndim != 1 or base_draws.size == 0:
-        raise ValueError('base_draws must be a nonempty fixed vector')
     validate_binomial_counts(counts, totals, observed)
     counts, totals = jnp.asarray(counts), jnp.asarray(totals)
     patients = counts.shape[0]
@@ -52,12 +53,23 @@ def make_grouped_model(counts, totals, base_draws, mode='shared', *, observed=No
             kappa = numpyro.deterministic('kappa', jnp.exp(log_mean + log_sd * offsets))
         else:
             kappa = numpyro.deterministic('kappa', jnp.exp(log_mean))
-        # Toy logistic-normal population, distinct from the ROI variation.
-        p = jax.nn.sigmoid(.6*z_mu[0] + .6*jnp.exp(.35*z_w[0])*base_draws)
+        p = predict_probabilities(z_mu, z_w)
         conditional = grouped_beta_binomial_patient_log_likelihood(counts, totals, p, kappa, observed=observed)
         return population_log_likelihood(conditional)
 
-    return make_model(likelihood, dimension=1)
+    return make_model(likelihood, dimension=dimension)
+
+
+def make_grouped_model(counts, totals, base_draws, mode='shared', **kwargs):
+    """Toy logistic-normal population, distinct from within-donor ROI variation."""
+    base_draws = jnp.asarray(base_draws)
+    if base_draws.ndim != 1 or base_draws.size == 0:
+        raise ValueError('base_draws must be a nonempty fixed vector')
+
+    def predict(z_mu, z_w):
+        return jax.nn.sigmoid(.6*z_mu[0] + .6*jnp.exp(.35*z_w[0])*base_draws)
+
+    return make_count_model(counts, totals, predict, 1, mode, **kwargs)
 
 
 def synthetic_data(seed=42):
