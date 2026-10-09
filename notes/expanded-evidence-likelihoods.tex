@@ -150,6 +150,9 @@ The hierarchy's prior factors are supplied separately by NumPyro. It does not in
 
 The grouped-count interface is one validation function and one likelihood function. All three observation families accept arrays directly; record wrapper types have been removed. Priors and population simulation stay in \path{examples/grouped_counts.py}; no new inference framework or region-level latent sampling is needed. Larger compositions, spatial effects, and scientifically justified assay mappings remain separate work.
 
+\paragraph{Possible extension: abundance and composition.}
+With sampling area or volume $E$ and a justified density-to-count mapping, a joint count model can retain abundance information through $p(n,y\mid\theta,E)=p(n\mid\theta,E)\,p(y\mid n,\theta,E)$. A Poisson or negative-binomial model for total T-cell count can accompany the beta-binomial composition model. Beyond variation explained by patient parameters, local infiltration and capture efficiency may affect abundance, while selective recruitment and cell-type-specific detection may affect composition. Separate dispersion parameters describe these residual variations without identifying their causes. Shared tissue niches may correlate both, motivating a shared ROI effect if supported by data. Combine both factors within each donor before population integration. This extension is not yet implemented.
+
 Similarly, RNA abundance, Olink assay values, flow-cytometry fractions, and tissue concentrations are different measurement scales. \pkg{} can evaluate generic measurement models, but the application must supply scientifically justified conversions or nuisance-parameter mappings. An omics signal is not automatically a concentration or kinetic rate.
 
 \section{Censoring and event-time observations}

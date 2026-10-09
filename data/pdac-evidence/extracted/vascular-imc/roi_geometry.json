@@ -1,0 +1,355 @@
+{
+  "source": "https://zenodo.org/records/10246315",
+  "archive": "Segmentation_Files.zip",
+  "published_archive_md5": "7eefe49955ba802e35ea06a7c9e12f9a",
+  "method": "Dimensions of MATLAB variable M in each cell_mask.mat; ZIP member CRC verified. Joined source ROI identifiers after removing separators (digits retained).",
+  "pixel_size_um": 1,
+  "pixel_size_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11250934/",
+  "area_definition": "height_px * width_px * pixel_size_um**2 / 1e6; rectangular segmentation-mask footprint, not verified usable tissue area or acquisition bounds.",
+  "section_thickness_um": 5,
+  "unmatched_archive_members": [
+    "Segmentation_Data/20190703_PDAC_65290_ROI 01/cell_mask.mat"
+  ],
+  "rois": [
+    {
+      "roi_id": "P1-R1",
+      "donor_id": "P1",
+      "source_roi": "20190517_PDAC56841_ROI_01",
+      "archive_member": "Segmentation_Data/20190517_PDAC56841_ROI 01/cell_mask.mat",
+      "mask_sha256": "53fbd4e1417caa5256ec5b76a0a75e12e3e554887ab5ca296e467e900d208fc6",
+      "height_px": 1000,
+      "width_px": 1001,
+      "mask_footprint_mm2": 1.001
+    },
+    {
+      "roi_id": "P1-R2",
+      "donor_id": "P1",
+      "source_roi": "20190517_PDAC56841_ROI_02",
+      "archive_member": "Segmentation_Data/20190517_PDAC56841_ROI 02/cell_mask.mat",
+      "mask_sha256": "e954bb85960522b487fe8825f764667febbf64f7d857b55a7041bf32a80010e9",
+      "height_px": 601,
+      "width_px": 1001,
+      "mask_footprint_mm2": 0.601601
+    },
+    {
+      "roi_id": "P1-R3",
+      "donor_id": "P1",
+      "source_roi": "20190517_PDAC56841_ROI_03",
+      "archive_member": "Segmentation_Data/20190517_PDAC56841_ROI 03/cell_mask.mat",
+      "mask_sha256": "324bde5884ff40d7354f94ec373299dbad76e06b6a526d7880b53187ed4adddf",
+      "height_px": 1001,
+      "width_px": 969,
+      "mask_footprint_mm2": 0.969969
+    },
+    {
+      "roi_id": "P2-R1",
+      "donor_id": "P2",
+      "source_roi": "20190520_PDAC59121_ROI_01",
+      "archive_member": "Segmentation_Data/20190520_PDAC59121_ROI 01/cell_mask.mat",
+      "mask_sha256": "3c8bed67875041418845cd206fa0eed535025e91110843436588b449ae891a8f",
+      "height_px": 993,
+      "width_px": 1001,
+      "mask_footprint_mm2": 0.993993
+    },
+    {
+      "roi_id": "P2-R2",
+      "donor_id": "P2",
+      "source_roi": "20190520_PDAC59121_ROI_05",
+      "archive_member": "Segmentation_Data/20190520_PDAC59121_ROI 05/cell_mask.mat",
+      "mask_sha256": "45e69f2f857a0475d8a87a6dd382cc6491a3daf8d2199facb350b27c928d9720",
+      "height_px": 801,
+      "width_px": 1001,
+      "mask_footprint_mm2": 0.801801
+    },
+    {
+      "roi_id": "P2-R3",
+      "donor_id": "P2",
+      "source_roi": "20190520_PDAC59121_ROI_06",
+      "archive_member": "Segmentation_Data/20190520_PDAC59121_ROI 06/cell_mask.mat",
+      "mask_sha256": "a82796fd9e680fe1cb27f88cff793ec2357518aeb81b38779eabc07d5a2b87ee",
+      "height_px": 701,
+      "width_px": 901,
+      "mask_footprint_mm2": 0.631601
+    },
+    {
+      "roi_id": "P2-R4",
+      "donor_id": "P2",
+      "source_roi": "20190520_PDAC59121_ROI_07",
+      "archive_member": "Segmentation_Data/20190520_PDAC59121_ROI 07/cell_mask.mat",
+      "mask_sha256": "d441db37a1e6e5762f257a872aa9ea08b2db823c6a5df6600906ffb02c1ee036",
+      "height_px": 701,
+      "width_px": 1000,
+      "mask_footprint_mm2": 0.701
+    },
+    {
+      "roi_id": "P3-R1",
+      "donor_id": "P3",
+      "source_roi": "20190522_PDAC81936_ROI_01",
+      "archive_member": "Segmentation_Data/20190522_PDAC81936_ROI 01/cell_mask.mat",
+      "mask_sha256": "8b2916260ab667ae61494bfa81558f4eb6bd002d869f1f67a91499c85642f5f7",
+      "height_px": 799,
+      "width_px": 1000,
+      "mask_footprint_mm2": 0.799
+    },
+    {
+      "roi_id": "P3-R2",
+      "donor_id": "P3",
+      "source_roi": "20190522_PDAC81936_ROI_02",
+      "archive_member": "Segmentation_Data/20190522_PDAC81936_ROI 02/cell_mask.mat",
+      "mask_sha256": "fc03bd9073fe292bcd6ca36a873f1ae1c52e2fc95072d12c5fe931bd18a2db37",
+      "height_px": 701,
+      "width_px": 1102,
+      "mask_footprint_mm2": 0.772502
+    },
+    {
+      "roi_id": "P3-R3",
+      "donor_id": "P3",
+      "source_roi": "20190522_PDAC81936_ROI_03",
+      "archive_member": "Segmentation_Data/20190522_PDAC81936_ROI 03/cell_mask.mat",
+      "mask_sha256": "8d90eb64bab751275effd524d9467b2d8c33ef527843845e156fe2b5e356d3c1",
+      "height_px": 500,
+      "width_px": 500,
+      "mask_footprint_mm2": 0.25
+    },
+    {
+      "roi_id": "P3-R4",
+      "donor_id": "P3",
+      "source_roi": "20190522_PDAC81936_ROI_04",
+      "archive_member": "Segmentation_Data/20190522_PDAC81936_ROI 04/cell_mask.mat",
+      "mask_sha256": "06f1dda9d037becdbf729b02db73c79790061010a213b63b79867bdb5f71d26d",
+      "height_px": 900,
+      "width_px": 1101,
+      "mask_footprint_mm2": 0.9909
+    },
+    {
+      "roi_id": "P4-R1",
+      "donor_id": "P4",
+      "source_roi": "20190703_PDAC_65290_ROI_02",
+      "archive_member": "Segmentation_Data/20190703_PDAC_65290_ROI 02/cell_mask.mat",
+      "mask_sha256": "7c53acc6198481933bc1e0c68409a4c66af9c878006feca70b52ef34fd300457",
+      "height_px": 999,
+      "width_px": 1001,
+      "mask_footprint_mm2": 0.999999
+    },
+    {
+      "roi_id": "P4-R2",
+      "donor_id": "P4",
+      "source_roi": "20190703_PDAC_65290_ROI_03",
+      "archive_member": "Segmentation_Data/20190703_PDAC_65290_ROI 03/cell_mask.mat",
+      "mask_sha256": "cd7439db1882598898d210c5b408b5e163a8bfac3b2f24fa2213ca8a6c548491",
+      "height_px": 999,
+      "width_px": 1001,
+      "mask_footprint_mm2": 0.999999
+    },
+    {
+      "roi_id": "P4-R3",
+      "donor_id": "P4",
+      "source_roi": "20190703_PDAC_65290_ROI_04",
+      "archive_member": "Segmentation_Data/20190703_PDAC_65290_ROI 04/cell_mask.mat",
+      "mask_sha256": "ca2c64d0fe1afc6edc2de547c35574ec9d100901707c64cf3d947e38397a73e3",
+      "height_px": 1002,
+      "width_px": 1001,
+      "mask_footprint_mm2": 1.003002
+    },
+    {
+      "roi_id": "P5-R1",
+      "donor_id": "P5",
+      "source_roi": "20190715_PDAC_65289_ROI_01",
+      "archive_member": "Segmentation_Data/20190715_PDAC_65289_ROI 01/cell_mask.mat",
+      "mask_sha256": "26ecc8a4c470086909e3744175be016ba7959e785891bf17fcf623b8a1df79b7",
+      "height_px": 1001,
+      "width_px": 1000,
+      "mask_footprint_mm2": 1.001
+    },
+    {
+      "roi_id": "P5-R2",
+      "donor_id": "P5",
+      "source_roi": "20190715_PDAC_65289_ROI_02",
+      "archive_member": "Segmentation_Data/20190715_PDAC_65289_ROI 02/cell_mask.mat",
+      "mask_sha256": "5c022a69df2df24e9fe76ff0ec5f62dbff4b50d89c6e609fac49392afa4cd9cd",
+      "height_px": 1001,
+      "width_px": 1002,
+      "mask_footprint_mm2": 1.003002
+    },
+    {
+      "roi_id": "P5-R3",
+      "donor_id": "P5",
+      "source_roi": "20190715_PDAC_65289_ROI_03",
+      "archive_member": "Segmentation_Data/20190715_PDAC_65289_ROI 03/cell_mask.mat",
+      "mask_sha256": "d14266ad9a7494423bec05e5dd7049286adad1f59ebae18c825651030448c006",
+      "height_px": 802,
+      "width_px": 801,
+      "mask_footprint_mm2": 0.642402
+    },
+    {
+      "roi_id": "P5-R4",
+      "donor_id": "P5",
+      "source_roi": "20190715_PDAC_65289_ROI_04",
+      "archive_member": "Segmentation_Data/20190715_PDAC_65289_ROI 04/cell_mask.mat",
+      "mask_sha256": "cb904762edab8b0dab40457a324c4da3223503c9c4455478d9216cd9c11cb868",
+      "height_px": 800,
+      "width_px": 801,
+      "mask_footprint_mm2": 0.6408
+    },
+    {
+      "roi_id": "P6-R1",
+      "donor_id": "P6",
+      "source_roi": "20190715_PDAC_78280_ROI_01",
+      "archive_member": "Segmentation_Data/20190715_PDAC_78280_ROI 01/cell_mask.mat",
+      "mask_sha256": "8cf92af4087a637e283747e41565edbeb4b6eb26fcca6c23c539f0a49f44729a",
+      "height_px": 501,
+      "width_px": 500,
+      "mask_footprint_mm2": 0.2505
+    },
+    {
+      "roi_id": "P6-R2",
+      "donor_id": "P6",
+      "source_roi": "20190715_PDAC_78280_ROI_02",
+      "archive_member": "Segmentation_Data/20190715_PDAC_78280_ROI 02/cell_mask.mat",
+      "mask_sha256": "3706d287aa8d27963edbb08a62b398ac4d5dbe506a21d8c4fe82e120d69b50f4",
+      "height_px": 500,
+      "width_px": 901,
+      "mask_footprint_mm2": 0.4505
+    },
+    {
+      "roi_id": "P6-R3",
+      "donor_id": "P6",
+      "source_roi": "20190715_PDAC_78280_ROI_03",
+      "archive_member": "Segmentation_Data/20190715_PDAC_78280_ROI 03/cell_mask.mat",
+      "mask_sha256": "d29fc2f46e21ab5c7f9a791113f7c330b8ff845c690bf34fa55d3640c5af3a8d",
+      "height_px": 1000,
+      "width_px": 1000,
+      "mask_footprint_mm2": 1.0
+    },
+    {
+      "roi_id": "P6-R4",
+      "donor_id": "P6",
+      "source_roi": "20190715_PDAC_78280_ROI_04",
+      "archive_member": "Segmentation_Data/20190715_PDAC_78280_ROI 04/cell_mask.mat",
+      "mask_sha256": "cd49e4a443bbba734cfe4d84f157125f2c955417707c64854ad3b2fa80b42512",
+      "height_px": 700,
+      "width_px": 700,
+      "mask_footprint_mm2": 0.49
+    },
+    {
+      "roi_id": "P7-R1",
+      "donor_id": "P7",
+      "source_roi": "20190718_PDAC_65715_ROI_01",
+      "archive_member": "Segmentation_Data/20190718_PDAC_65715_ROI 01/cell_mask.mat",
+      "mask_sha256": "9f22779c5340b571e4f67a05884e4646fc9aa1050f79fc47ef15f513fa3be23f",
+      "height_px": 1001,
+      "width_px": 1000,
+      "mask_footprint_mm2": 1.001
+    },
+    {
+      "roi_id": "P7-R2",
+      "donor_id": "P7",
+      "source_roi": "20190718_PDAC_65715_ROI_02",
+      "archive_member": "Segmentation_Data/20190718_PDAC_65715_ROI 02/cell_mask.mat",
+      "mask_sha256": "5e882fa9c3822d990c43418bf46e849d2f270cd1772bc5c6e2e0ae0cd6302d0b",
+      "height_px": 1001,
+      "width_px": 1000,
+      "mask_footprint_mm2": 1.001
+    },
+    {
+      "roi_id": "P7-R3",
+      "donor_id": "P7",
+      "source_roi": "20190718_PDAC_65715_ROI_03",
+      "archive_member": "Segmentation_Data/20190718_PDAC_65715_ROI 03/cell_mask.mat",
+      "mask_sha256": "09acfcb0f47589ca2a1e20cd0e7e8f34cdf1898f6efc544b4240abdc78d6a914",
+      "height_px": 801,
+      "width_px": 802,
+      "mask_footprint_mm2": 0.642402
+    },
+    {
+      "roi_id": "P7-R4",
+      "donor_id": "P7",
+      "source_roi": "20190718_PDAC_65715_ROI_04",
+      "archive_member": "Segmentation_Data/20190718_PDAC_65715_ROI 04/cell_mask.mat",
+      "mask_sha256": "c4d7e040c3266daafba620c8f69d5de2bc9734dd030b231da953692278058ff0",
+      "height_px": 899,
+      "width_px": 802,
+      "mask_footprint_mm2": 0.720998
+    },
+    {
+      "roi_id": "P8-R1",
+      "donor_id": "P8",
+      "source_roi": "20190718_PDAC_79359_ROI_01",
+      "archive_member": "Segmentation_Data/20190718_PDAC_79359_ROI 01/cell_mask.mat",
+      "mask_sha256": "85445046aa3126dd215cd7870a942ecd7430942317cc00a8cc8327680d23d897",
+      "height_px": 1000,
+      "width_px": 1002,
+      "mask_footprint_mm2": 1.002
+    },
+    {
+      "roi_id": "P8-R2",
+      "donor_id": "P8",
+      "source_roi": "20190718_PDAC_79359_ROI_02",
+      "archive_member": "Segmentation_Data/20190718_PDAC_79359_ROI 02/cell_mask.mat",
+      "mask_sha256": "9eed731e0aaadae28353ba15efc9e2e83617486480220454c8e0cc00aa419fad",
+      "height_px": 1000,
+      "width_px": 1000,
+      "mask_footprint_mm2": 1.0
+    },
+    {
+      "roi_id": "P8-R3",
+      "donor_id": "P8",
+      "source_roi": "20190718_PDAC_79359_ROI_03",
+      "archive_member": "Segmentation_Data/20190718_PDAC_79359_ROI 03/cell_mask.mat",
+      "mask_sha256": "5e9e6cb83b9d3d500793e439eb3bc34ad6787c707bf791a4e193941c70973d7b",
+      "height_px": 1000,
+      "width_px": 1002,
+      "mask_footprint_mm2": 1.002
+    },
+    {
+      "roi_id": "P8-R4",
+      "donor_id": "P8",
+      "source_roi": "20190718_PDAC_79359_ROI_04",
+      "archive_member": "Segmentation_Data/20190718_PDAC_79359_ROI 04/cell_mask.mat",
+      "mask_sha256": "e2af2e09722d495d7453bc7a49350ff097df4079f856ba2f446b57dbaf29b50d",
+      "height_px": 500,
+      "width_px": 501,
+      "mask_footprint_mm2": 0.2505
+    },
+    {
+      "roi_id": "P9-R1",
+      "donor_id": "P9",
+      "source_roi": "20190724_PDAC_WD65288_ROI_01",
+      "archive_member": "Segmentation_Data/20190724_PDAC_WD65288_ROI 01/cell_mask.mat",
+      "mask_sha256": "b2e56b540705f60e47452c480fc5240424c8079d41708b4f0f08ee2758e662a1",
+      "height_px": 500,
+      "width_px": 501,
+      "mask_footprint_mm2": 0.2505
+    },
+    {
+      "roi_id": "P9-R2",
+      "donor_id": "P9",
+      "source_roi": "20190724_PDAC_WD65288_ROI_02",
+      "archive_member": "Segmentation_Data/20190724_PDAC_WD65288_ROI 02/cell_mask.mat",
+      "mask_sha256": "3b8780e37cf45ff026602e6eb5936150612b0e641c267eda0fa0c8729715d547",
+      "height_px": 701,
+      "width_px": 701,
+      "mask_footprint_mm2": 0.491401
+    },
+    {
+      "roi_id": "P9-R3",
+      "donor_id": "P9",
+      "source_roi": "20190724_PDAC_WD65288_ROI_03",
+      "archive_member": "Segmentation_Data/20190724_PDAC_WD65288_ROI 03/cell_mask.mat",
+      "mask_sha256": "f1926ef1c74c49a49e7cc8eee73bc1af8a34ac0382b4dc45f5373362f1c3ef32",
+      "height_px": 1001,
+      "width_px": 1000,
+      "mask_footprint_mm2": 1.001
+    },
+    {
+      "roi_id": "P9-R4",
+      "donor_id": "P9",
+      "source_roi": "20190724_PDAC_WD65288_ROI_04",
+      "archive_member": "Segmentation_Data/20190724_PDAC_WD65288_ROI 04/cell_mask.mat",
+      "mask_sha256": "8aebe715b2a3e4662f3d8ac15d7dfed7ddef2af196d345859c5c2b2f4665a8f9",
+      "height_px": 1001,
+      "width_px": 1000,
+      "mask_footprint_mm2": 1.001
+    }
+  ]
+}

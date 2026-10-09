@@ -48,6 +48,41 @@ rows with their own observable IDs and units. There is no dedicated denominator
 column in `evidence.csv`. The original reported IMC totals remain in the extraction
 snapshot and are checked against the derived sums.
 
+## IMC exposure and annotation investigation
+
+[roi_geometry.json](extracted/vascular-imc/roi_geometry.json) links all 34 retained
+ROIs to their `cell_mask.mat` files in the
+[Zenodo segmentation archive](https://zenodo.org/records/10246315). Each extracted
+member passed its ZIP CRC check; the snapshot records its SHA-256 and dimensions.
+At the paper's 1 micrometer/pixel resolution, rectangular mask footprints span
+0.25–1.003002 mm². These are not yet verified usable tissue areas: background,
+padding and acquisition-boundary conventions need review before treating them
+as count exposure. Summed segmented-cell areas are not a substitute.
+
+The [methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC11250934/) report 5 micrometer
+sections and deliberate ROI selection across tissue morphologies. A dense
+lymphoid ROI was excluded after segmentation failed. The archive has 35 masks;
+the only one absent from the retained counts is specimen 65290, ROI 01 (P4).
+That identifies the missing file, but does not independently verify its exclusion
+reason. Selection and segmentation can affect both abundance and composition;
+extra dispersion alone does not correct systematic selection bias.
+
+[Supplementary Tables S1–S2](https://doi.org/10.1158/0008-5472.32703998)
+do not establish prior treatment. Table S2 marks FOXP3 as a failed antibody.
+The broad CD4 annotation therefore cannot resolve Tregs. Mapping it to model
+`CD4_total_T` (helper, exhausted helper and regulatory cells) remains an assumption;
+`CD8_total_T` aggregates effector, exhausted and precursor-exhausted cells.
+
+A candidate expected count for cell type `k` is
+`mu_k = A_mm2 * (C_k / V_T_mL) * (5 + d_k_um) * 1e-6 * q_k`.
+This extends the existing Jansen CD8 density mapping in `pdac-paper` with area
+and an effective detection factor `q_k`. The section-profile approximation,
+effective diameter `d_k`, detection factor and representativeness of ROI density
+need justification; they are not measured by the mask dimensions. In particular,
+an unconstrained detection factor is confounded with absolute abundance.
+Geometry is retained as an extraction snapshot for now, without changing fit
+eligibility or promoting the candidate mapping to an implemented observable.
+
 ## Deriving observables from measurements
 
 `operation` and `operands` describe evidence derivations. Blank fields denote a
