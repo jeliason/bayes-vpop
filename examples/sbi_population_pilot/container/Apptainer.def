@@ -1,0 +1,37 @@
+Bootstrap: docker
+From: ghcr.io/astral-sh/uv@sha256:9f130421e930bfbdc563c00740466603f8723158e90297d07957c2294640262b
+Stage: uv
+
+Bootstrap: docker
+From: python@sha256:519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7
+Stage: runtime
+
+%files from uv
+    /uv /usr/local/bin/uv
+
+%files
+    requirements.lock /opt/requirements.lock
+    source-manifest.json /opt/source-manifest.json
+    sources /opt/src
+    pilot /opt/pilot
+
+%post
+    export PATH=/opt/venv/bin:/usr/local/bin:$PATH
+    export PYTHONPATH=/opt/src/qsp-hpc-tools
+    export UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
+    export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+    export BUILD_JOBS=4
+    sh /opt/pilot/provision.sh runtime
+    sh /opt/pilot/provision.sh build
+
+%environment
+    export PATH=/opt/venv/bin:/usr/local/bin:$PATH
+    export PYTHONPATH=/opt/src/qsp-hpc-tools
+    export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+    export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+
+%test
+    /opt/venv/bin/python /opt/pilot/container_worker.py --check
+
+%runscript
+    exec /opt/venv/bin/python /opt/pilot/container_worker.py "$@"

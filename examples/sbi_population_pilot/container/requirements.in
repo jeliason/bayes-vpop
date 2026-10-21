@@ -1,0 +1,13 @@
+click==8.5.0
+flexcache==0.3
+flexparser==0.4
+numpy==2.5.4
+pandas==3.0.6
+pint==0.26.2
+platformdirs==4.13.5
+pyarrow==26.0.0
+python-dateutil==2.9.0.post0
+pyyaml==6.0.3
+scipy==1.18.1
+six==1.17.0
+typing-extensions==4.16.0
