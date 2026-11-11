@@ -91,3 +91,31 @@ agreement with a historical training design is required.
 These numerical expressions were extracted from `popellab/vpop` revision
 `0bf443977573bd14a5299bcadae20ff189501a37` and checked against its PDAC design.
 The package imports no legacy campaign, corpus, or prior framework.
+
+## Complete joint-summary replicate matrices
+
+Use `bayes_vpop.synthetic.joint_summary_moments(replicates,
+ridge_absolute=..., ridge_relative=...)` when each row contains all transformed
+summaries from one coherent replicate experiment. Columns may represent different
+visits, outcomes or overlapping contributor groups. The function retains their
+full sample covariance (denominator B-1), rather than assembling cohort blocks.
+The caller generates shared participants, membership and reading errors; this API
+cannot recover missing dependence from independently simulated columns.
+
+`joint_summary_log_likelihood(observed, moments)` evaluates the Gaussian plug-in
+density in those same coordinates. Transformations and any density Jacobian are
+the caller's responsibility. Finite replicate estimates define an approximation,
+not an unbiased likelihood estimator. Freeze random-number banks during parameter
+evaluation when using common random numbers, and assess budget/seed sensitivity.
+
+Both ridge arguments are required. The added diagonal is `ridge_absolute +
+ridge_relative * mean(sample variances)`, with no implicit unit-scale floor.
+Both zero means unregularized. The returned moments retain the raw covariance,
+actual diagonal ridge and replicate count for audit. Choose coordinate scaling
+and regularization explicitly; a nonzero ridge changes the numerical target.
+Eager invalid inputs and singular likelihood covariance raise errors. JAX JIT
+and differentiation are supported on valid inputs; traced invalid numerical
+inputs return negative-infinite density. Set JAX precision explicitly.
+
+The legacy `likelihood` and `cohorts` APIs retain their historical jitter and
+block assembly unchanged. The new API is additive and selects no priors or RNGs.
